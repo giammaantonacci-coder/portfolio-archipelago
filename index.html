@@ -288,12 +288,8 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
           <h1 class="h" style="margin: 22px auto 0; max-width: 16ch; font-size: clamp(40px, 6vw, 72px)">Idee. Schermate. Chiarezza.<br><span style="color: #8a8a8a">Prodotti che si capiscono.</span></h1>
           <p class="sub" style="margin: 18px auto 0; max-width: 46ch; font-size: 16px">Studio di UX e UI design. Progettiamo prodotti digitali facili da usare e affianchiamo i team con la consulenza UX. Un solo referente, dalla ricerca alla consegna.</p>
           <div class="pick">
-            <div class="tool" role="group" aria-label="Cosa ti serve?">
-              <sc-for list="{{needs}}" as="n" hint-placeholder-count="4"><button type="button" class="{{n.cls}}" aria-pressed="{{n.pressed}}" onClick="{{n.pick}}">{{n.label}}</button></sc-for>
-              <a class="tgo" href="{{cur.href}}" onClick="{{cur.go}}" aria-label="Apri il servizio"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a>
-            </div>
           <div class="pick-cta">
-            <a class="btn" href="{{cur.href}}" onClick="{{cur.go}}">{{cur.cta}}</a>
+            <a class="btn" href="/servizi" onClick="{{goAll}}">Scopri i servizi</a>
             <a class="btn btn-l" href="#lavori">Guarda i lavori ›</a>
           </div>
           </div>
@@ -804,19 +800,15 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
           <h1 class="h" style="margin: 22px auto 0; max-width: 16ch; font-size: clamp(40px, 6vw, 72px)">Idee. Schermate. Chiarezza.<br><span style="color: #8a8a8a">Prodotti che si capiscono.</span></h1>
           <p class="sub" style="margin: 18px auto 0; max-width: 46ch; font-size: 16px">Studio di UX e UI design. Progettiamo prodotti digitali facili da usare e affianchiamo i team con la consulenza UX. Un solo referente, dalla ricerca alla consegna.</p>
           <div class="pick">
-            <div class="tool" role="group" aria-label="Cosa ti serve?">
-              <button type="button" class="tb on" aria-pressed="true">UX design</button><button type="button" class="tb" aria-pressed="false">UI design</button><button type="button" class="tb" aria-pressed="false">Consulenza</button>
-              <a class="tgo" href="/servizi/ux-design" aria-label="Apri il servizio"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a>
-            </div>
           <div class="pick-cta">
-            <a class="btn" href="/servizi/ux-design">Scopri il servizio UX</a>
+            <a class="btn" href="/servizi">Scopri i servizi</a>
             <a class="btn btn-l" href="#lavori">Guarda i lavori ›</a>
           </div>
           </div>
         </div>
 
         <div aria-live="polite" style="position: relative; height: clamp(320px, 38vw, 460px); margin-top: clamp(36px, 5vw, 56px); overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent)">
-          <div data-par="0.08" style="position: absolute; inset: 0px; display: flex; justify-content: center; align-items: flex-start; gap: 22px; transform: translate3d(0px, -44.57px, 0px);">
+          <div data-par="0.08" style="position: absolute; inset: 0px; display: flex; justify-content: center; align-items: flex-start; gap: 22px; transform: translate3d(0px, -39.29px, 0px);">
             
               <div class="ip" style="width: 200px; margin-top: 70px; transform: rotate(-6deg)"><div class="scr"><img src="/img/bloop-home.webp" alt="App Bloop"><span class="di"></span></div></div>
               <div class="ip" style="width: 220px; margin-top: 20px"><div class="scr"><img src="/img/trainee-home.webp" alt="App TraineeUX"><span class="di"></span></div></div>
