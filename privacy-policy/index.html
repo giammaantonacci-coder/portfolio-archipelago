@@ -246,7 +246,7 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
           </sc-if>
         </div>
         <a href="/chi-siamo" onClick="{{goChi}}" class="mfade {{mChi}}"><span><b>Chi siamo</b><small>Lo studio e Gianmarco Antonacci</small></span><i aria-hidden="true">→</i></a>
-        <a href="/#lavori" onClick="{{goWork}}" class="mfade"><span><b>Progetti</b><small>Bloop, Merkorn, TraineeUX, Riccardo Orsini</small></span><i aria-hidden="true">→</i></a>
+        <a href="/#lavori" onClick="{{goWork}}" class="mfade"><span><b>Progetti</b><small>Olio Patrizia, Bloop, Merkorn, TraineeUX, Riccardo Orsini</small></span><i aria-hidden="true">→</i></a>
         <a href="#contatti" onClick="{{goContact}}" class="mfade"><span><b>Contatti</b><small>Raccontaci il tuo progetto</small></span><i aria-hidden="true">→</i></a>
       </nav>
       <a class="btn mfade" href="#contatti" onClick="{{menuCall}}" style="width: 100%; min-height: 50px; margin-top: 10px; box-sizing: border-box">Prenota una call gratuita</a>
@@ -487,7 +487,7 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
       <div class="w">
         <div class="two" style="display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 24px; align-items: end; margin-bottom: 36px">
           <h2 class="h" style="font-size: clamp(30px, 3.6vw, 44px)">Lavori scelti.<br><span style="color: #8a8a8a">Schermate vere.</span></h2>
-          <p class="sub">Quattro progetti di UX e UI, tra app e piattaforme web. Clicca per vederli nella pagina del servizio.</p>
+          <p class="sub">Cinque progetti di UX e UI, tra app, siti e landing di vendita. Clicca per vederli nella pagina del servizio.</p>
         </div>
         <div class="works">
           <sc-for list="{{works}}" as="k" hint-placeholder-count="5">
@@ -1001,6 +1001,7 @@ const IMG = {
   bloop: [["/img/bloop-home.webp", "Home"], ["/img/bloop-search.webp", "Ricerca"], ["/img/bloop-results.webp", "Risultati vicino a te"]],
   trainee: [["/img/trainee-home.webp", "Home"], ["/img/trainee-path.webp", "Percorso"], ["/img/trainee-news.webp", "News"], ["/img/trainee-friends.webp", "Amici"]],
   merkorn: [["/img/merkorn-home.webp", "Home"], ["/img/merkorn-services.webp", "Servizi"], ["/img/merkorn-case.webp", "Case study"]],
+  patrizia: [["/img/patrizia-home.webp", "Home"], ["/img/patrizia-latta.webp", "Il prodotto"], ["/img/patrizia-prezzi.webp", "Prezzi e ordine"]],
   orsini: [["/img/orsini-home.webp", "Home"], ["/img/orsini-manifesto.webp", "Manifesto"], ["/img/orsini-work.webp", "Lavori"]]
 };
 
@@ -1023,7 +1024,8 @@ const SERVICES = {
     procTitle: "Come si svolge", procLead: "Dalla direzione visiva ai componenti, fino a ogni schermata pronta per lo sviluppo.",
     flow: [["Direzione", "Stile, tono visivo e prime schermate chiave da approvare."], ["Componenti", "Colori, tipografia e componenti riutilizzabili: il design system."], ["Interfaccia", "Tutte le schermate, desktop e mobile, con stati ed eccezioni."], ["Consegna", "Specifiche, file ordinati e supporto durante lo sviluppo."]],
     projLead: "Interfacce progettate con un sistema coerente. Ogni pagina è in una finestra del browser.",
-    projects: [["merkorn", "Merkorn", "UX e UI · Sito di una software house", "Software gestionale su misura spiegato alle PMI: una promessa chiara, servizi raccontati per reparto, un metodo in quattro fasi e casi studio con le schermate vere.", IMG.merkorn, false, "merkorn.com"],
+    projects: [["patrizia", "Olio Patrizia", "UX e UI · Landing di vendita", "Una landing per vendere olio extravergine pugliese in latte da 5 litri: prezzi finiti con spedizione già inclusa, ordine con un solo messaggio WhatsApp in tre passi e illustrazioni che raccontano la famiglia dietro al prodotto.", IMG.patrizia, false, "Olio Patrizia"],
+               ["merkorn", "Merkorn", "UX e UI · Sito di una software house", "Software gestionale su misura spiegato alle PMI: una promessa chiara, servizi raccontati per reparto, un metodo in quattro fasi e casi studio con le schermate vere.", IMG.merkorn, false, "merkorn.com"],
                ["orsini", "Riccardo Orsini", "UI design · Sito di un fotografo", "Un'interfaccia editoriale in bianco e nero che lascia parlare le foto e porta ognuno al proprio servizio: matrimoni, moda, ritratti.", IMG.orsini, false, "orsiniphoto.it"]] },
   cons: { n: "3", label: "Consulenza UX", title: "Consulenza UX",
     lead: "Un occhio esperto sul tuo prodotto: analizziamo cosa non funziona, ti diciamo cosa cambiare per primo e affianchiamo il tuo team.",
@@ -1049,6 +1051,7 @@ const NEEDS = [
 ];
 
 const WORKS = [
+  { name: "Olio Patrizia", kind: "Landing di vendita · Olio extravergine", tag: "UX · UI", src: IMG.patrizia[0][0], url: "Olio Patrizia", span: 6, svc: "ui", anchor: "p-patrizia" },
   { name: "Bloop", kind: "App iOS · Scoperta eventi", tag: "UX · UI", app: true, src: IMG.bloop[0][0], span: 2, svc: "ux", anchor: "p-bloop" },
   { name: "Riccardo Orsini", kind: "Sito · Fotografo", tag: "UI", src: IMG.orsini[0][0], url: "orsiniphoto.it", span: 4, svc: "ui", anchor: "p-orsini" },
   { name: "Merkorn", kind: "Sito · Software house", tag: "UX · UI", src: IMG.merkorn[0][0], url: "merkorn.com", span: 4, svc: "ui", anchor: "p-merkorn" },
@@ -1275,7 +1278,7 @@ class Component extends DCLogic {
       st: { ...st, n: step + 1, bar: "width: " + ((step + 1) * 20) + "%", btn: step < 4 ? "Passo successivo →" : "Ricomincia" },
       nextStep: () => this.setState({ step: (step + 1) % 5 }),
 
-      works: WORKS.map(k => ({ ...k, href: PAGES["svc:" + k.svc].path + "#" + k.anchor, isApp: !!k.app, isWeb: !k.app, span: "grid-column: span " + k.span, box: k.app ? "width: 170px" : "width: 88%", go: go("svc:" + k.svc, k.anchor) })),
+      works: WORKS.map(k => ({ ...k, href: PAGES["svc:" + k.svc].path + "#" + k.anchor, isApp: !!k.app, isWeb: !k.app, span: "grid-column: span " + k.span, box: k.app ? "width: 170px" : k.span === 6 ? "width: min(820px, 76%)" : "width: 88%", go: go("svc:" + k.svc, k.anchor) })),
 
       sv: S ? {
         ...S,
