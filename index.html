@@ -57,6 +57,8 @@ a{color:#111;text-decoration:none}a:hover{color:#0a7a36}
 .pick .tb{padding:0 12px}
 .pick-cta{display:flex;justify-content:center;gap:10px}
 .feat.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hv{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;gap:22px;opacity:0;transform:translateY(14px) scale(.985);transition:opacity .9s ease,transform 1.1s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.hv.on{opacity:1;transform:none}
 .aud{position:relative;width:min(760px,86%);margin-top:24px}
 .pin{position:absolute;z-index:2;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:var(--g);color:#111;font-size:13px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 4px rgba(47,224,109,.28),0 6px 14px rgba(0,0,0,.18)}
 .pin.sm{width:22px;height:22px;margin:-11px 0 0 -11px;font-size:11px}
@@ -218,7 +220,7 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
 @keyframes teeter{0%,100%{transform:rotate(7deg)}45%{transform:rotate(13deg)}55%{transform:rotate(12deg)}}
 .stk-floor{display:block;width:180px;height:14px;margin-top:4px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.18),transparent)}
 @media (max-width:700px){.stk{transform:scale(.78);transform-origin:50% 0}}
-@media (prefers-reduced-motion:reduce){.ck{animation:none}.mback,.mlist .msub a{animation:none}.mbtn,.hbg,.hdr .nav{transition:none}[data-par]{transform:none !important;will-change:auto}.stk-top .ic{animation:none;transform:rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){.hv{transition:none}.ck{animation:none}.mback,.mlist .msub a{animation:none}.mbtn,.hbg,.hdr .nav{transition:none}[data-par]{transform:none !important;will-change:auto}.stk-top .ic{animation:none;transform:rotate(12deg)}}
 @media (max-width:860px){.links{display:none !important}.feat,.two{grid-template-columns:minmax(0,1fr) !important}.works{grid-template-columns:minmax(0,1fr)}.works>*{grid-column:auto !important}.foot{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.steps,.steps.six{grid-template-columns:minmax(0,1fr)}.ticks{grid-template-columns:minmax(0,1fr)}.bb{grid-template-columns:minmax(0,1fr)}.bb>*{grid-column:auto !important;grid-row:auto !important}}
 </style>
 </head>
@@ -295,20 +297,20 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
           </div>
         </div>
 
-        <div aria-live="polite" style="position: relative; height: clamp(320px, 38vw, 460px); margin-top: clamp(36px, 5vw, 56px); overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent)">
+        <div class="hvs" aria-hidden="true" style="position: relative; height: clamp(320px, 38vw, 460px); margin-top: clamp(36px, 5vw, 56px); overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent)">
           <div data-par="0.08" style="position: absolute; inset: 0; display: flex; justify-content: center; align-items: flex-start; gap: 22px">
-            <sc-if value="{{cur.isUx}}" hint-placeholder-val="{{ true }}">
+            <div class="hv on" data-hv="0">
               <div class="ip" style="width: 200px; margin-top: 70px; transform: rotate(-6deg)"><div class="scr"><img src="/img/bloop-home.webp" alt="App Bloop"><span class="di"></span></div></div>
               <div class="ip" style="width: 220px; margin-top: 20px"><div class="scr"><img src="/img/trainee-home.webp" alt="App TraineeUX"><span class="di"></span></div></div>
               <div class="ip" style="width: 200px; margin-top: 70px; transform: rotate(6deg)"><div class="scr"><img src="/img/bloop-results.webp" alt="App Bloop, risultati"><span class="di"></span></div></div>
-            </sc-if>
-            <sc-if value="{{cur.isUi}}" hint-placeholder-val="{{ false }}">
+            </div>
+            <div class="hv" data-hv="1">
               <div style="position: relative; width: min(900px, 94%); height: 100%">
                 <div class="bw" style="position: absolute; left: 0; top: 16px; width: 74%"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>orsiniphoto.it</span></div><img src="/img/orsini-home.webp" alt="Sito di Riccardo Orsini"></div>
                 <div class="bw" style="position: absolute; right: 0; top: 22%; width: 52%; box-shadow: 0 30px 60px rgba(0,0,0,.22)"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>merkorn.com</span></div><img src="/img/merkorn-home.webp" alt="Sito di Merkorn"></div>
               </div>
-            </sc-if>
-            <sc-if value="{{cur.isCons}}" hint-placeholder-val="{{ false }}">
+            </div>
+            <div class="hv" data-hv="2">
               <div class="aud" role="img" aria-label="Esempio di UX audit: una schermata con tre note numerate">
                 <div class="bw"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>merkorn.com</span></div><img src="/img/merkorn-home.webp" alt=""></div>
                 <span class="pin" style="left: 50%; top: 53%">1</span>
@@ -318,7 +320,7 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
                 <span class="note dk" style="right: -6%; top: 6%"><b>2</b> Voci del menu troppo piccole su mobile</span>
                 <span class="note" style="right: -2%; top: 58%"><b>3</b> Manca una prova concreta vicino al titolo</span>
               </div>
-            </sc-if>
+            </div>
           </div>
         </div>
       </sc-if>
@@ -807,15 +809,30 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
           </div>
         </div>
 
-        <div aria-live="polite" style="position: relative; height: clamp(320px, 38vw, 460px); margin-top: clamp(36px, 5vw, 56px); overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent)">
+        <div class="hvs" aria-hidden="true" style="position: relative; height: clamp(320px, 38vw, 460px); margin-top: clamp(36px, 5vw, 56px); overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent)">
           <div data-par="0.08" style="position: absolute; inset: 0px; display: flex; justify-content: center; align-items: flex-start; gap: 22px; transform: translate3d(0px, -39.29px, 0px);">
-            
+            <div class="hv on" data-hv="0">
               <div class="ip" style="width: 200px; margin-top: 70px; transform: rotate(-6deg)"><div class="scr"><img src="/img/bloop-home.webp" alt="App Bloop"><span class="di"></span></div></div>
               <div class="ip" style="width: 220px; margin-top: 20px"><div class="scr"><img src="/img/trainee-home.webp" alt="App TraineeUX"><span class="di"></span></div></div>
               <div class="ip" style="width: 200px; margin-top: 70px; transform: rotate(6deg)"><div class="scr"><img src="/img/bloop-results.webp" alt="App Bloop, risultati"><span class="di"></span></div></div>
-            
-            
-            
+            </div>
+            <div class="hv" data-hv="1">
+              <div style="position: relative; width: min(900px, 94%); height: 100%">
+                <div class="bw" style="position: absolute; left: 0; top: 16px; width: 74%"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>orsiniphoto.it</span></div><img src="/img/orsini-home.webp" alt="Sito di Riccardo Orsini"></div>
+                <div class="bw" style="position: absolute; right: 0; top: 22%; width: 52%; box-shadow: 0 30px 60px rgba(0,0,0,.22)"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>merkorn.com</span></div><img src="/img/merkorn-home.webp" alt="Sito di Merkorn"></div>
+              </div>
+            </div>
+            <div class="hv" data-hv="2">
+              <div class="aud" role="img" aria-label="Esempio di UX audit: una schermata con tre note numerate">
+                <div class="bw"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>merkorn.com</span></div><img src="/img/merkorn-home.webp" alt=""></div>
+                <span class="pin" style="left: 50%; top: 53%">1</span>
+                <span class="pin" style="left: 70%; top: 7%">2</span>
+                <span class="pin" style="left: 30%; top: 30%">3</span>
+                <span class="note" style="left: -8%; top: 50%"><b>1</b> Il pulsante principale si perde su mobile</span>
+                <span class="note dk" style="right: -6%; top: 6%"><b>2</b> Voci del menu troppo piccole su mobile</span>
+                <span class="note" style="right: -2%; top: 58%"><b>3</b> Manca una prova concreta vicino al titolo</span>
+              </div>
+            </div>
           </div>
         </div>
       
@@ -1284,6 +1301,14 @@ class Component extends DCLogic {
       });
     };
     window.addEventListener("popstate", this.onPop);
+    // Home hero: the three service visuals take turns
+    this.hvIdx = 0;
+    this.hvShow = () => document.querySelectorAll(".hv").forEach(el => el.classList.toggle("on", +el.getAttribute("data-hv") === this.hvIdx));
+    const still = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    if (!still) this.hvTimer = setInterval(() => {
+      if (document.hidden || !document.querySelector(".hv")) return;
+      this.hvIdx = (this.hvIdx + 1) % 3; this.hvShow();
+    }, 4500);
     let seen = null;
     try { seen = localStorage.getItem("ga-cookie"); } catch (e) {}
     if (!seen) this.setState({ cookieAsk: true });
@@ -1329,6 +1354,7 @@ class Component extends DCLogic {
     // a re-render resets inline styles: put the parallax offsets back right away, without waiting a frame
     document.querySelectorAll("[data-par]").forEach(el => { if (el.__py !== undefined) el.style.transform = "translate3d(0," + el.__py.toFixed(2) + "px,0)"; });
     if (this.onScroll) this.onScroll();
+    if (this.hvShow) this.hvShow();
     const open = !!this.state.menu;
     if (open !== this.wasOpen) {
       this.wasOpen = open;
@@ -1366,6 +1392,7 @@ class Component extends DCLogic {
   componentWillUnmount() {
     window.removeEventListener("scroll", this.onScroll);
     window.removeEventListener("keydown", this.onKey);
+    clearInterval(this.hvTimer);
     window.removeEventListener("popstate", this.onPop);
     document.removeEventListener("click", this.onDoc);
     window.removeEventListener("resize", this.onScroll);
