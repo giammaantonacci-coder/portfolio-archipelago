@@ -274,12 +274,8 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
           <h1 class="h" style="margin: 22px auto 0; max-width: 16ch; font-size: clamp(40px, 6vw, 72px)">Idee. Schermate. Chiarezza.<br><span style="color: #8a8a8a">Prodotti che si capiscono.</span></h1>
           <p class="sub" style="margin: 18px auto 0; max-width: 46ch; font-size: 16px">Studio di UX e UI design. Progettiamo prodotti digitali facili da usare e affianchiamo i team con la consulenza UX. Un solo referente, dalla ricerca alla consegna.</p>
           <div class="pick">
-            <div class="tool" role="group" aria-label="Cosa ti serve?">
-              <sc-for list="{{needs}}" as="n" hint-placeholder-count="4"><button type="button" class="{{n.cls}}" aria-pressed="{{n.pressed}}" onClick="{{n.pick}}">{{n.label}}</button></sc-for>
-              <a class="tgo" href="{{cur.href}}" onClick="{{cur.go}}" aria-label="Apri il servizio"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a>
-            </div>
           <div class="pick-cta">
-            <a class="btn" href="{{cur.href}}" onClick="{{cur.go}}">{{cur.cta}}</a>
+            <a class="btn" href="/servizi" onClick="{{goAll}}">Scopri i servizi</a>
             <a class="btn btn-l" href="#lavori">Guarda i lavori ›</a>
           </div>
           </div>
