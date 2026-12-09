@@ -300,17 +300,25 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
         <div class="hvs" aria-hidden="true" style="position: relative; height: clamp(320px, 38vw, 460px); margin-top: clamp(36px, 5vw, 56px); overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent)">
           <div data-par="0.08" style="position: absolute; inset: 0; display: flex; justify-content: center; align-items: flex-start; gap: 22px">
             <div class="hv on" data-hv="0">
+              <div style="position: relative; width: min(900px, 94%); height: calc(100% - 56px); margin-top: 56px">
+                <div class="bw" style="position: absolute; left: 0; top: 16px; width: 74%"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Olio Patrizia</span></div><img src="/img/patrizia-home.webp" alt="Vetrina di vendita di Olio Patrizia"></div>
+                <div class="bw" style="position: absolute; right: 0; top: 22%; width: 52%; box-shadow: 0 30px 60px rgba(0,0,0,.22)"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Olio Patrizia</span></div><img src="/img/patrizia-latta.webp" alt="La latta di Olio Patrizia"></div>
+                <span class="pill dk" style="position: absolute; z-index: 3; left: 3%; top: -2px">Nuovo progetto</span>
+                <span class="pill" style="position: absolute; z-index: 3; right: 3%; top: 12%">Branding · UI</span>
+              </div>
+            </div>
+            <div class="hv" data-hv="1">
               <div class="ip" style="width: 200px; margin-top: 70px; transform: rotate(-6deg)"><div class="scr"><img src="/img/bloop-home.webp" alt="App Bloop"><span class="di"></span></div></div>
               <div class="ip" style="width: 220px; margin-top: 20px"><div class="scr"><img src="/img/trainee-home.webp" alt="App TraineeUX"><span class="di"></span></div></div>
               <div class="ip" style="width: 200px; margin-top: 70px; transform: rotate(6deg)"><div class="scr"><img src="/img/bloop-results.webp" alt="App Bloop, risultati"><span class="di"></span></div></div>
             </div>
-            <div class="hv" data-hv="1">
+            <div class="hv" data-hv="2">
               <div style="position: relative; width: min(900px, 94%); height: 100%">
                 <div class="bw" style="position: absolute; left: 0; top: 16px; width: 74%"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>orsiniphoto.it</span></div><img src="/img/orsini-home.webp" alt="Sito di Riccardo Orsini"></div>
                 <div class="bw" style="position: absolute; right: 0; top: 22%; width: 52%; box-shadow: 0 30px 60px rgba(0,0,0,.22)"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>merkorn.com</span></div><img src="/img/merkorn-home.webp" alt="Sito di Merkorn"></div>
               </div>
             </div>
-            <div class="hv" data-hv="2">
+            <div class="hv" data-hv="3">
               <div class="aud" role="img" aria-label="Esempio di UX audit: una schermata con tre note numerate">
                 <div class="bw"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>merkorn.com</span></div><img src="/img/merkorn-home.webp" alt=""></div>
                 <span class="pin" style="left: 50%; top: 53%">1</span>
@@ -1047,7 +1055,7 @@ const NEEDS = [
 ];
 
 const WORKS = [
-  { name: "Olio Patrizia", kind: "Brand identity e vetrina di vendita", tag: "UX · UI", src: IMG.patrizia[0][0], url: "Olio Patrizia", span: 6, svc: "ui", anchor: "p-patrizia" },
+  { name: "Olio Patrizia", kind: "Brand identity e vetrina di vendita", tag: "Branding · UI", src: IMG.patrizia[0][0], url: "Olio Patrizia", span: 6, svc: "ui", anchor: "p-patrizia" },
   { name: "Bloop", kind: "App iOS · Scoperta eventi", tag: "UX · UI", app: true, src: IMG.bloop[0][0], span: 2, svc: "ux", anchor: "p-bloop" },
   { name: "Riccardo Orsini", kind: "Sito · Fotografo", tag: "UI", src: IMG.orsini[0][0], url: "orsiniphoto.it", span: 4, svc: "ui", anchor: "p-orsini" },
   { name: "Merkorn", kind: "Sito · Software house", tag: "UX · UI", src: IMG.merkorn[0][0], url: "merkorn.com", span: 4, svc: "ui", anchor: "p-merkorn" },
@@ -1123,7 +1131,7 @@ class Component extends DCLogic {
     const still = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     if (!still) this.hvTimer = setInterval(() => {
       if (document.hidden || !document.querySelector(".hv")) return;
-      this.hvIdx = (this.hvIdx + 1) % 3; this.hvShow();
+      this.hvIdx = (this.hvIdx + 1) % 4; this.hvShow();
     }, 4500);
     let seen = null;
     try { seen = localStorage.getItem("ga-cookie"); } catch (e) {}
