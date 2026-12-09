@@ -89,6 +89,7 @@ a{color:#111;text-decoration:none}a:hover{color:#0a7a36}
 .me-ring{position:absolute;left:50%;top:33%;width:82%;aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(17,17,17,.22);transform:translateX(-50%)}
 .me img{position:absolute;left:50%;bottom:0;width:70%;height:auto;transform:translateX(-50%);filter:grayscale(1) contrast(1.05)}
 .me-tag{position:absolute;z-index:2}
+.me-mark{position:absolute;left:50%;top:40%;width:66%;aspect-ratio:1;transform:translateX(-50%);display:grid;place-items:center;font-size:clamp(64px,9vw,120px);font-weight:700;letter-spacing:-.06em;color:#111;z-index:1}
 .me figcaption{position:relative;z-index:2;margin:0 0 16px}
 .legal{max-width:760px;display:flex;flex-direction:column;gap:14px;font-size:15px;line-height:1.65;color:#333}
 .legal h2{margin-top:22px;color:#111}.legal p{margin:0}.legal a{color:#0a7a36;text-decoration:underline;text-underline-offset:2px}
@@ -248,7 +249,7 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
             </div>
           </sc-if>
         </div>
-        <a href="/chi-siamo" onClick="{{goChi}}" class="mfade {{mChi}}"><span><b>Chi siamo</b><small>Lo studio e Gianmarco Antonacci</small></span><i aria-hidden="true">→</i></a>
+        <a href="/chi-siamo" onClick="{{goChi}}" class="mfade {{mChi}}"><span><b>Chi siamo</b><small>Lo studio e il nostro metodo</small></span><i aria-hidden="true">→</i></a>
         <a href="/#lavori" onClick="{{goWork}}" class="mfade"><span><b>Progetti</b><small>Olio Patrizia, Bloop, Merkorn, TraineeUX, Riccardo Orsini</small></span><i aria-hidden="true">→</i></a>
         <a href="#contatti" onClick="{{goContact}}" class="mfade"><span><b>Contatti</b><small>Raccontaci il tuo progetto</small></span><i aria-hidden="true">→</i></a>
       </nav>
@@ -287,8 +288,8 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
       <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
         <div id="top" class="w" style="text-align: center; padding-top: clamp(32px, 5vw, 56px)">
           <span class="pill"><span class="dot" aria-hidden="true"></span>Disponibile per nuovi progetti</span>
-          <h1 class="h" style="margin: 22px auto 0; max-width: 16ch; font-size: clamp(40px, 6vw, 72px)">Idee. Schermate. Chiarezza.<br><span style="color: #8a8a8a">Prodotti che si capiscono.</span></h1>
-          <p class="sub" style="margin: 18px auto 0; max-width: 46ch; font-size: 16px">Studio di UX e UI design. Progettiamo prodotti digitali facili da usare e affianchiamo i team con la consulenza UX. Un solo referente, dalla ricerca alla consegna.</p>
+          <h1 class="h" style="margin: 22px auto 0; max-width: 16ch; font-size: clamp(40px, 6vw, 72px)">Idee. Schermate. Chiarezza.<br><span style="color: #8a8a8a">Esperienze facili da usare.</span></h1>
+          <p class="sub" style="margin: 18px auto 0; max-width: 46ch; font-size: 16px">Studio di UX e UI design. Progettiamo prodotti digitali facili da usare e affianchiamo i team con la consulenza UX, dalla ricerca alla consegna.</p>
           <div class="pick">
           <div class="pick-cta">
             <a class="btn" href="/servizi" onClick="{{goAll}}">Scopri i servizi</a>
@@ -372,11 +373,11 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
           <div class="two" style="display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 56px); align-items: end; margin-top: clamp(28px, 4vw, 48px)">
             <div>
               <span class="pill"><span class="dot" aria-hidden="true"></span>Chi siamo</span>
-              <h1 class="h" style="margin-top: 18px; font-size: clamp(44px, 6.4vw, 80px)">Un designer.<br><span style="color: #8a8a8a">Uno studio.</span></h1>
-              <p class="sub" style="margin-top: 16px; max-width: 48ch; font-size: 17px">GA Studio è lo studio di UX e UI design di Gianmarco Antonacci. Progettiamo prodotti digitali facili da usare e affianchiamo i team con la consulenza UX.</p>
+              <h1 class="h" style="margin-top: 18px; font-size: clamp(44px, 6.4vw, 80px)">Uno studio.<br><span style="color: #8a8a8a">Un metodo.</span></h1>
+              <p class="sub" style="margin-top: 16px; max-width: 48ch; font-size: 17px">GA Studio è uno studio di UX e UI design. Progettiamo prodotti digitali facili da usare e affianchiamo i team con la consulenza UX.</p>
             </div>
             <div class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 12px">
-              <p class="lbl">Un solo referente</p><p style="margin: 0; font-size: 14px; line-height: 1.5">Parli sempre con chi progetta davvero, dalla prima call alla consegna.</p>
+              <p class="lbl">Lavoriamo insieme</p><p style="margin: 0; font-size: 14px; line-height: 1.5">Ti seguiamo dalla prima call alla consegna, con aggiornamenti ogni settimana.</p>
               <a class="btn" href="#contatti">Raccontaci il progetto</a>
             </div>
           </div>
@@ -413,7 +414,6 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
     <div class="trust">
       <span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"></circle><path d="M5.5 8.2l1.7 1.7 3.3-3.6"></path></svg>Prima call gratuita</span>
       <span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2l5 2v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6V4z"></path></svg>Tempi decisi insieme a te</span>
-      <span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="5.5" r="2.5"></circle><path d="M3 14c.6-2.8 2.6-4 5-4s4.4 1.2 5 4"></path></svg>Un solo referente</span>
       <span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h3l2-4 2 8 2-4h3"></path></svg>Aggiornamenti ogni settimana</span>
     </div>
   </div>
@@ -598,7 +598,7 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
           <div class="feat three" style="margin-top: 28px">
             <div class="card" style="padding: 22px; cursor: default"><p class="lbl">UX audit</p><h3 class="h" style="margin-top: 8px; font-size: 22px">Cosa non funziona, e perché</h3><p class="sub" style="margin-top: 8px; font-size: 14px">Analisi esperta del tuo prodotto, con un report che mette in ordine problemi, cause e soluzioni per priorità.</p></div>
             <div class="card" style="padding: 22px; cursor: default"><p class="lbl">Workshop</p><h3 class="h" style="margin-top: 8px; font-size: 22px">Decisioni prese insieme</h3><p class="sub" style="margin-top: 8px; font-size: 14px">Sessioni di lavoro con il tuo team per chiarire obiettivi, utenti e flussi, e uscire con un piano concreto.</p></div>
-            <div class="card" style="padding: 22px; cursor: default"><p class="lbl">Affiancamento</p><h3 class="h" style="margin-top: 8px; font-size: 22px">Un designer nel tuo team</h3><p class="sub" style="margin-top: 8px; font-size: 14px">Supporto continuativo a prodotto e sviluppo: revisioni, nuove schermate e scelte di UX quando servono.</p></div>
+            <div class="card" style="padding: 22px; cursor: default"><p class="lbl">Affiancamento</p><h3 class="h" style="margin-top: 8px; font-size: 22px">Designer nel tuo team</h3><p class="sub" style="margin-top: 8px; font-size: 14px">Supporto continuativo a prodotto e sviluppo: revisioni, nuove schermate e scelte di UX quando servono.</p></div>
           </div>
           <div class="panel" style="margin-top: 22px; padding: clamp(20px, 3vw, 32px)">
             <div class="card rep" style="max-width: 760px; margin: 0 auto">
@@ -628,21 +628,21 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
     <section class="sec" style="padding-top: clamp(40px, 5vw, 64px)">
       <div class="w">
         <div class="two" style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: center">
-          <figure class="card me" style="margin: 0">
+          <figure class="card me" style="margin: 0" aria-hidden="true">
             <span class="me-ring" aria-hidden="true"></span>
             <span class="me-disc" aria-hidden="true"></span>
             <span class="pill dk me-tag" style="left: 7%; top: 9%">UX design</span>
             <span class="pill me-tag" style="right: 7%; top: 17%">UI design</span>
             <span class="pill me-tag" style="left: 6%; top: 27%">Consulenza UX</span>
-            <img src="/img/gianmarco.webp" alt="Ritratto di Gianmarco Antonacci" loading="lazy">
-            <figcaption class="pill"><span class="dot" aria-hidden="true"></span>Gianmarco Antonacci · UX/UI designer</figcaption>
+            <span class="me-mark" aria-hidden="true">GA</span>
+            <figcaption class="pill"><span class="dot" aria-hidden="true"></span>GA Studio · UX e UI design</figcaption>
           </figure>
           <div style="display: flex; flex-direction: column; gap: 16px">
             <p class="lbl">Lo studio</p>
-            <h2 class="h" style="font-size: clamp(30px, 3.6vw, 44px)">Dietro GA Studio<br><span style="color: #8a8a8a">c'è una persona.</span></h2>
-            <p class="sub" style="font-size: 16px">Dietro GA Studio c'è Gianmarco Antonacci, UX/UI designer. Ogni progetto lo segue in prima persona, dalla prima call alla consegna: niente passaggi di mano, niente telefono senza fili.</p>
-            <p class="sub" style="font-size: 16px">Il punto di partenza è sempre la stessa domanda: chi userà questo prodotto, e cosa deve riuscire a fare? Da lì nascono flussi, schermate e identità visive che si capiscono al primo sguardo.</p>
-            <p class="sub" style="font-size: 16px">Lo studio lavora dalla Puglia, con chi lavora ovunque, anche da remoto.</p>
+            <h2 class="h" style="font-size: clamp(30px, 3.6vw, 44px)">Dietro GA Studio<br><span style="color: #8a8a8a">c'è un metodo.</span></h2>
+            <p class="sub" style="font-size: 16px">GA Studio è uno studio di UX e UI design. Seguiamo ogni progetto dalla prima call alla consegna, con un metodo chiaro e aggiornamenti ogni settimana.</p>
+            <p class="sub" style="font-size: 16px">Il punto di partenza è sempre la stessa domanda: chi userà questo prodotto, e cosa deve riuscire a fare? Da lì nascono flussi, schermate e interfacce che si capiscono al primo sguardo.</p>
+            <p class="sub" style="font-size: 16px">Lavoriamo dalla Puglia, con aziende e team ovunque, anche da remoto.</p>
             <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px">
               <a class="btn" href="/servizi" onClick="{{goAll}}">Scopri i servizi</a>
               <a class="btn btn-l" href="/#lavori" onClick="{{goWork}}">Vedi i progetti</a>
@@ -660,7 +660,7 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
         <div class="steps">
             <div><span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z"></path><path d="M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8z"></path><path d="M12 12h.01"></path></svg></span><p style="margin: 6px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -.02em">La UX al centro</p><p class="sub" style="font-size: 13px">Ogni scelta parte da chi userà il prodotto: cosa deve fare, dove si blocca, cosa lo convince.</p></div>
             <div><span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"></path><path d="M9.5 18.5h5"></path><path d="M10.5 21h3"></path></svg></span><p style="margin: 6px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -.02em">Chiarezza prima di tutto</p><p class="sub" style="font-size: 13px">Un messaggio solo, schermate semplici, decisioni spiegate. Se una cosa va spiegata troppo, va ripensata.</p></div>
-            <div><span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 9h8M8 12h5"></path></svg></span><p style="margin: 6px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -.02em">Un solo referente</p><p class="sub" style="font-size: 13px">Parli sempre con chi progetta. Aggiornamenti ogni settimana e nessun passaggio di mano.</p></div>
+            <div><span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 9h8M8 12h5"></path></svg></span><p style="margin: 6px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -.02em">Lavoro di squadra</p><p class="sub" style="font-size: 13px">Lavoriamo fianco a fianco con il tuo team: decisioni condivise e aggiornamenti ogni settimana.</p></div>
             <div><span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14z"></path><path d="M20 20l-4-4"></path></svg></span><p style="margin: 6px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -.02em">Decisioni con i dati</p><p class="sub" style="font-size: 13px">Interviste, test e numeri al posto delle opinioni: si cambia quello che le persone dimostrano di non capire.</p></div>
         </div>
         <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px">
@@ -837,7 +837,6 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
     <div class="trust">
       <span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"></circle><path d="M5.5 8.2l1.7 1.7 3.3-3.6"></path></svg>Prima call gratuita</span>
       <span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2l5 2v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6V4z"></path></svg>Tempi decisi insieme a te</span>
-      <span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="5.5" r="2.5"></circle><path d="M3 14c.6-2.8 2.6-4 5-4s4.4 1.2 5 4"></path></svg>Un solo referente</span>
       <span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h3l2-4 2 8 2-4h3"></path></svg>Aggiornamenti ogni settimana</span>
     </div>
   </div>
@@ -1184,7 +1183,7 @@ const PAGES = {
   "svc:ux": { path: "/servizi/ux-design", title: "UX design: ricerca, flussi, wireframe e test | GA Studio", desc: "Progettiamo come funziona il tuo prodotto digitale: ricerca utenti, architettura delle informazioni, user flow, wireframe, prototipi e test di usabilità." },
   "svc:ui": { path: "/servizi/ui-design", title: "UI design e design system | GA Studio", desc: "Interfacce chiare, coerenti e accessibili per siti, app e piattaforme, con design system, componenti e specifiche pronte per lo sviluppo." },
   "svc:cons": { path: "/servizi/consulenza-ux", title: "Consulenza UX: UX audit, workshop e affiancamento | GA Studio", desc: "UX audit, analisi euristica, workshop e affiancamento al team: scopri cosa non funziona nel tuo prodotto digitale e cosa cambiare per primo." },
-  "chi": { path: "/chi-siamo", title: "Chi siamo — Gianmarco Antonacci, UX/UI designer | GA Studio", desc: "GA Studio è lo studio di UX e UI design di Gianmarco Antonacci: un solo referente dalla ricerca alla consegna, la UX al centro di ogni progetto." },
+  "chi": { path: "/chi-siamo", title: "Chi siamo — Studio di UX e UI design | GA Studio", desc: "GA Studio è uno studio di UX e UI design: un metodo chiaro dalla ricerca alla consegna, la UX al centro di ogni progetto e il lavoro fianco a fianco con il tuo team." },
   "privacy": { path: "/privacy-policy", title: "Privacy policy | GA Studio", desc: "Come GA Studio tratta i dati personali di chi visita il sito o ci contatta." },
   "cookie": { path: "/cookie-policy", title: "Cookie policy | GA Studio", desc: "Il sito di GA Studio usa solo strumenti tecnici: niente cookie di profilazione, statistica o terze parti." },
   "404": { path: "/404", title: "Pagina non trovata | GA Studio", desc: "La pagina che cerchi non esiste." }
