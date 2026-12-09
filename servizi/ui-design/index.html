@@ -315,12 +315,12 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
             <sc-if value="{{cur.isCons}}" hint-placeholder-val="{{ false }}">
               <div class="aud" role="img" aria-label="Esempio di UX audit: una schermata con tre note numerate">
                 <div class="bw"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>merkorn.com</span></div><img src="/img/merkorn-home.webp" alt=""></div>
-                <span class="pin" style="left: 17%; top: 72%">1</span>
-                <span class="pin" style="left: 54%; top: 16%">2</span>
-                <span class="pin" style="left: 34%; top: 44%">3</span>
+                <span class="pin" style="left: 50%; top: 53%">1</span>
+                <span class="pin" style="left: 70%; top: 7%">2</span>
+                <span class="pin" style="left: 30%; top: 30%">3</span>
                 <span class="note" style="left: -8%; top: 50%"><b>1</b> Il pulsante principale si perde su mobile</span>
-                <span class="note dk" style="right: -6%; top: 6%"><b>2</b> Il menu nasconde i casi studio</span>
-                <span class="note" style="right: -2%; top: 58%"><b>3</b> Il testo spiega cosa fate, non cosa ottengo</span>
+                <span class="note dk" style="right: -6%; top: 6%"><b>2</b> Voci del menu troppo piccole su mobile</span>
+                <span class="note" style="right: -2%; top: 58%"><b>3</b> Manca una prova concreta vicino al titolo</span>
               </div>
             </sc-if>
           </div>
@@ -913,7 +913,7 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
             <article id="p-merkorn" class="proj">
               <div class="two" style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); align-items: end; margin-bottom: 24px">
                 <div><p class="lbl">UX e UI · Sito di una software house</p><h3 class="h" style="margin-top: 8px; font-size: clamp(30px, 3.4vw, 44px)">Merkorn</h3></div>
-                <p class="sub">Software gestionale su misura spiegato alle PMI: una promessa chiara, servizi raccontati per reparto, un metodo in quattro fasi e casi studio con le schermate vere.</p>
+                <p class="sub">Software progettati per crescere con l'azienda: una promessa chiara in apertura, quattro servizi riconoscibili a colpo d'occhio, casi studio con le schermate dei gestionali e un sistema visivo a blocchi che accompagna tutto il sito.</p>
               </div>
               <div class="gal">
                 
@@ -931,8 +931,14 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
                 
                   <figure style="flex: 1 1 100%; max-width: 900px">
                     
-                    <div class="bw"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>merkorn.com</span></div><img src="/img/merkorn-case.webp" alt="Merkorn, case study" loading="lazy"></div>
-                    <figcaption style="font-size: 12px; font-weight: 600; text-align: center; color: #6b6b6b">Case study</figcaption>
+                    <div class="bw"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>merkorn.com</span></div><img src="/img/merkorn-case.webp" alt="Merkorn, casi studio" loading="lazy"></div>
+                    <figcaption style="font-size: 12px; font-weight: 600; text-align: center; color: #6b6b6b">Casi studio</figcaption>
+                  </figure>
+                
+                  <figure style="flex: 1 1 100%; max-width: 900px">
+                    
+                    <div class="bw"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>merkorn.com</span></div><img src="/img/merkorn-values.webp" alt="Merkorn, cosa ci guida" loading="lazy"></div>
+                    <figcaption style="font-size: 12px; font-weight: 600; text-align: center; color: #6b6b6b">Cosa ci guida</figcaption>
                   </figure>
                 
               </div>
@@ -1133,7 +1139,7 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
 const IMG = {
   bloop: [["/img/bloop-home.webp", "Home"], ["/img/bloop-search.webp", "Ricerca"], ["/img/bloop-results.webp", "Risultati vicino a te"]],
   trainee: [["/img/trainee-home.webp", "Home"], ["/img/trainee-path.webp", "Percorso"], ["/img/trainee-news.webp", "News"], ["/img/trainee-friends.webp", "Amici"]],
-  merkorn: [["/img/merkorn-home.webp", "Home"], ["/img/merkorn-services.webp", "Servizi"], ["/img/merkorn-case.webp", "Case study"]],
+  merkorn: [["/img/merkorn-home.webp", "Home"], ["/img/merkorn-services.webp", "Servizi"], ["/img/merkorn-case.webp", "Casi studio"], ["/img/merkorn-values.webp", "Cosa ci guida"]],
   patrizia: [["/img/patrizia-home.webp", "Home"], ["/img/patrizia-latta.webp", "Il prodotto"], ["/img/patrizia-prezzi.webp", "Prezzi e ordine"]],
   orsini: [["/img/orsini-home.webp", "Home"], ["/img/orsini-manifesto.webp", "Manifesto"], ["/img/orsini-work.webp", "Lavori"]]
 };
@@ -1158,7 +1164,7 @@ const SERVICES = {
     flow: [["Direzione", "Stile, tono visivo e prime schermate chiave da approvare."], ["Componenti", "Colori, tipografia e componenti riutilizzabili: il design system."], ["Interfaccia", "Tutte le schermate, desktop e mobile, con stati ed eccezioni."], ["Consegna", "Specifiche, file ordinati e supporto durante lo sviluppo."]],
     projLead: "Interfacce progettate con un sistema coerente. Ogni pagina è in una finestra del browser.",
     projects: [["patrizia", "Olio Patrizia", "Brand identity e vetrina di vendita", "Il marchio e la vetrina online per vendere olio extravergine pugliese in latte da 5 litri: prezzi finiti con spedizione già inclusa, ordine con un solo messaggio WhatsApp in tre passi e illustrazioni che raccontano la famiglia dietro al prodotto.", IMG.patrizia, false, "Olio Patrizia"],
-               ["merkorn", "Merkorn", "UX e UI · Sito di una software house", "Software gestionale su misura spiegato alle PMI: una promessa chiara, servizi raccontati per reparto, un metodo in quattro fasi e casi studio con le schermate vere.", IMG.merkorn, false, "merkorn.com"],
+               ["merkorn", "Merkorn", "UX e UI · Sito di una software house", "Software progettati per crescere con l'azienda: una promessa chiara in apertura, quattro servizi riconoscibili a colpo d'occhio, casi studio con le schermate dei gestionali e un sistema visivo a blocchi che accompagna tutto il sito.", IMG.merkorn, false, "merkorn.com"],
                ["orsini", "Riccardo Orsini", "UI design · Sito di un fotografo", "Un'interfaccia editoriale in bianco e nero che lascia parlare le foto e porta ognuno al proprio servizio: matrimoni, moda, ritratti.", IMG.orsini, false, "orsiniphoto.it"]] },
   cons: { n: "3", label: "Consulenza UX", title: "Consulenza UX",
     lead: "Un occhio esperto sul tuo prodotto: analizziamo cosa non funziona, ti diciamo cosa cambiare per primo e affianchiamo il tuo team.",
