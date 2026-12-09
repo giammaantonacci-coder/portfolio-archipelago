@@ -487,7 +487,7 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
       <div class="w">
         <div class="two" style="display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 24px; align-items: end; margin-bottom: 36px">
           <h2 class="h" style="font-size: clamp(30px, 3.6vw, 44px)">Lavori scelti.<br><span style="color: #8a8a8a">Schermate vere.</span></h2>
-          <p class="sub">Cinque progetti di UX e UI, tra app, siti e landing di vendita. Clicca per vederli nella pagina del servizio.</p>
+          <p class="sub">Cinque progetti di UX e UI, tra app, siti e vetrine di vendita. Clicca per vederli nella pagina del servizio.</p>
         </div>
         <div class="works">
           <sc-for list="{{works}}" as="k" hint-placeholder-count="5">
@@ -1024,7 +1024,7 @@ const SERVICES = {
     procTitle: "Come si svolge", procLead: "Dalla direzione visiva ai componenti, fino a ogni schermata pronta per lo sviluppo.",
     flow: [["Direzione", "Stile, tono visivo e prime schermate chiave da approvare."], ["Componenti", "Colori, tipografia e componenti riutilizzabili: il design system."], ["Interfaccia", "Tutte le schermate, desktop e mobile, con stati ed eccezioni."], ["Consegna", "Specifiche, file ordinati e supporto durante lo sviluppo."]],
     projLead: "Interfacce progettate con un sistema coerente. Ogni pagina è in una finestra del browser.",
-    projects: [["patrizia", "Olio Patrizia", "UX e UI · Landing di vendita", "Una landing per vendere olio extravergine pugliese in latte da 5 litri: prezzi finiti con spedizione già inclusa, ordine con un solo messaggio WhatsApp in tre passi e illustrazioni che raccontano la famiglia dietro al prodotto.", IMG.patrizia, false, "Olio Patrizia"],
+    projects: [["patrizia", "Olio Patrizia", "Brand identity e vetrina di vendita", "Il marchio e la vetrina online per vendere olio extravergine pugliese in latte da 5 litri: prezzi finiti con spedizione già inclusa, ordine con un solo messaggio WhatsApp in tre passi e illustrazioni che raccontano la famiglia dietro al prodotto.", IMG.patrizia, false, "Olio Patrizia"],
                ["merkorn", "Merkorn", "UX e UI · Sito di una software house", "Software gestionale su misura spiegato alle PMI: una promessa chiara, servizi raccontati per reparto, un metodo in quattro fasi e casi studio con le schermate vere.", IMG.merkorn, false, "merkorn.com"],
                ["orsini", "Riccardo Orsini", "UI design · Sito di un fotografo", "Un'interfaccia editoriale in bianco e nero che lascia parlare le foto e porta ognuno al proprio servizio: matrimoni, moda, ritratti.", IMG.orsini, false, "orsiniphoto.it"]] },
   cons: { n: "3", label: "Consulenza UX", title: "Consulenza UX",
@@ -1051,7 +1051,7 @@ const NEEDS = [
 ];
 
 const WORKS = [
-  { name: "Olio Patrizia", kind: "Landing di vendita · Olio extravergine", tag: "UX · UI", src: IMG.patrizia[0][0], url: "Olio Patrizia", span: 6, svc: "ui", anchor: "p-patrizia" },
+  { name: "Olio Patrizia", kind: "Brand identity e vetrina di vendita", tag: "UX · UI", src: IMG.patrizia[0][0], url: "Olio Patrizia", span: 6, svc: "ui", anchor: "p-patrizia" },
   { name: "Bloop", kind: "App iOS · Scoperta eventi", tag: "UX · UI", app: true, src: IMG.bloop[0][0], span: 2, svc: "ux", anchor: "p-bloop" },
   { name: "Riccardo Orsini", kind: "Sito · Fotografo", tag: "UI", src: IMG.orsini[0][0], url: "orsiniphoto.it", span: 4, svc: "ui", anchor: "p-orsini" },
   { name: "Merkorn", kind: "Sito · Software house", tag: "UX · UI", src: IMG.merkorn[0][0], url: "merkorn.com", span: 4, svc: "ui", anchor: "p-merkorn" },
