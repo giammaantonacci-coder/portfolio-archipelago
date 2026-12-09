@@ -20,6 +20,9 @@ BLOBS = {
     "7fb71c031fbc47301bd9b4a2e7f11c0e": "/img/orsini-work.webp",
     "7696a5f2a1bf7da6ac5edd15967fe0f4": "/img/trainee-icon.webp",
     "fe63535f7cba4011a430e83a8f77ad62": "/img/gianmarco.webp",
+    "4f3cabcf93438e3500c616335ee7ce6c": "/img/patrizia-home.webp",
+    "587cead2c576ebfed464d0c006b691b0": "/img/patrizia-latta.webp",
+    "152eb6bc0e73465f8d7ca96df8ffd6b0": "/img/patrizia-prezzi.webp",
 }
 def blob(m):
     return BLOBS[m.group(1)]
