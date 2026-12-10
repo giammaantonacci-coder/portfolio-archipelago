@@ -46,6 +46,12 @@ a{color:#111;text-decoration:none}a:hover{color:#0a7a36}
 .pick .tb{padding:0 12px}
 .pick-cta{display:flex;justify-content:center;gap:10px}
 .feat.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chs{display:flex;flex-direction:column}
+.ch{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:clamp(24px,4vw,56px);row-gap:8px;padding:clamp(24px,3vw,36px) 0;border-top:1px solid var(--line)}
+.ch .lbl{grid-column:1}.ch .h{grid-column:1}.ch-t{grid-column:2;grid-row:1/span 2;display:flex;flex-direction:column;gap:12px;font-size:17px;line-height:1.6;color:#333}.ch-t p{margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(28px,4vw,44px)}
+.stats>div{padding:22px;border-radius:20px;background:#111;color:#fff;display:flex;flex-direction:column;gap:4px}.stats b{font-size:clamp(36px,5vw,56px);letter-spacing:-.04em;line-height:1;color:var(--g)}.stats span{font-size:14px;color:#cfcfcf}
+@media (max-width:860px){.ch{grid-template-columns:minmax(0,1fr)}.ch-t{grid-column:1;grid-row:auto}.stats{grid-template-columns:minmax(0,1fr)}}
 .cs-facts{padding:22px;display:flex;flex-direction:column;gap:10px;cursor:default}
 .cs-facts dl{margin:0;display:flex;flex-direction:column}
 .cs-facts dl>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45}
@@ -293,8 +299,8 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
           <div data-par="0.08" style="position: absolute; inset: 0; display: flex; justify-content: center; align-items: flex-start; gap: 22px">
             <div class="hv on" data-hv="0">
               <div style="position: relative; width: min(900px, 94%); height: calc(100% - 56px); margin-top: 56px">
-                <div class="bw" style="position: absolute; left: 0; top: 16px; width: 74%"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Olio Patrizia</span></div><img src="/_blob/4f3cabcf93438e3500c616335ee7ce6c" alt="Vetrina di vendita di Olio Patrizia"></div>
-                <div class="bw" style="position: absolute; right: 0; top: 22%; width: 52%; box-shadow: 0 30px 60px rgba(0,0,0,.22)"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Olio Patrizia</span></div><img src="/_blob/587cead2c576ebfed464d0c006b691b0" alt="La latta di Olio Patrizia"></div>
+                <div class="bw" style="position: absolute; left: 0; top: 16px; width: 74%"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>oliopatrizia.it</span></div><img src="/_blob/4f3cabcf93438e3500c616335ee7ce6c" alt="Vetrina di vendita di Olio Patrizia"></div>
+                <div class="bw" style="position: absolute; right: 0; top: 22%; width: 52%; box-shadow: 0 30px 60px rgba(0,0,0,.22)"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>oliopatrizia.it</span></div><img src="/_blob/587cead2c576ebfed464d0c006b691b0" alt="La latta di Olio Patrizia"></div>
                 <span class="pill dk" style="position: absolute; z-index: 3; left: 3%; top: -2px">Nuovo progetto</span>
                 <span class="pill" style="position: absolute; z-index: 3; right: 3%; top: 12%">Branding · UI</span>
               </div>
@@ -641,8 +647,17 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
   <sc-if value="{{isCase}}" hint-placeholder-val="{{ false }}">
     <section class="sec" style="padding-top: clamp(40px, 5vw, 64px); padding-bottom: 0">
       <div class="w">
+        <div class="chs">
+          <sc-for list="{{cs.chapters}}" as="c" hint-placeholder-count="2">
+            <article class="ch"><p class="lbl">{{c.n}} · {{c.label}}</p><h2 class="h" style="font-size: clamp(24px, 2.6vw, 32px)">{{c.title}}</h2><div class="ch-t"><sc-for list="{{c.ps}}" as="t" hint-placeholder-count="1"><p>{{t}}</p></sc-for></div></article>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+    <section class="sec" style="padding-top: clamp(40px, 5vw, 64px); padding-bottom: 0">
+      <div class="w">
         <div class="two" style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); align-items: end; margin-bottom: 24px">
-          <div><p class="lbl">02 · Risultato</p><h2 class="h" style="margin-top: 10px; font-size: clamp(28px, 3.2vw, 40px)">Le schermate</h2></div>
+          <div><p class="lbl">{{cs.resN}} · Risultato</p><h2 class="h" style="margin-top: 10px; font-size: clamp(28px, 3.2vw, 40px)">Le schermate</h2></div>
           <p class="sub">{{cs.result}}</p>
         </div>
         <div class="gal">
@@ -655,6 +670,13 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
           </sc-for>
         </div>
         <sc-if value="{{cs.hasLive}}" hint-placeholder-val="{{ false }}"><p style="margin: 18px 0 0; text-align: center"><a class="btn btn-l" href="{{cs.live}}" rel="noopener">Visita il sito live ↗</a></p></sc-if>
+        <sc-if value="{{cs.hasStats}}" hint-placeholder-val="{{ false }}">
+          <div class="stats"><sc-for list="{{cs.stats}}" as="x" hint-placeholder-count="3"><div><b>{{x.v}}</b><span>{{x.l}}</span></div></sc-for></div>
+          <p class="sub" style="margin-top: 10px; text-align: center; font-size: 13px">{{cs.statsNote}}</p>
+        </sc-if>
+        <sc-if value="{{cs.hasReflect}}" hint-placeholder-val="{{ false }}">
+          <article class="ch" style="margin-top: clamp(32px, 5vw, 56px)"><p class="lbl">{{cs.refN}} · Riflessioni</p><h2 class="h" style="font-size: clamp(24px, 2.6vw, 32px)">Cosa resta</h2><div class="ch-t"><p>{{cs.reflect}}</p></div></article>
+        </sc-if>
       </div>
     </section>
     <section class="sec">
@@ -852,7 +874,7 @@ const SERVICES = {
     procTitle: "Come si svolge", procLead: "Dalla direzione visiva ai componenti, fino a ogni schermata pronta per lo sviluppo.",
     flow: [["Direzione", "Stile, tono visivo e prime schermate chiave da approvare."], ["Componenti", "Colori, tipografia e componenti riutilizzabili: il design system."], ["Interfaccia", "Tutte le schermate, desktop e mobile, con stati ed eccezioni."], ["Consegna", "Specifiche, file ordinati e supporto durante lo sviluppo."]],
     projLead: "Interfacce progettate con un sistema coerente. Ogni pagina è in una finestra del browser.",
-    projects: [["patrizia", "Olio Patrizia", "Brand identity e vetrina di vendita", "Il marchio e la vetrina online per vendere olio extravergine pugliese in latte da 5 litri: prezzi finiti con spedizione già inclusa, ordine con un solo messaggio WhatsApp in tre passi e illustrazioni che raccontano la famiglia dietro al prodotto.", IMG.patrizia, false, "Olio Patrizia"],
+    projects: [["patrizia", "Olio Patrizia", "Brand identity e vetrina di vendita", "Il marchio e la vetrina online per vendere olio extravergine pugliese in latte da 5 litri: prezzi finiti con spedizione già inclusa, ordine con un solo messaggio WhatsApp in tre passi e illustrazioni che raccontano la famiglia dietro al prodotto.", IMG.patrizia, false, "oliopatrizia.it"],
                ["merkorn", "Merkorn", "UX e UI · Sito di una software house", "Software progettati per crescere con l'azienda: una promessa chiara in apertura, quattro servizi riconoscibili a colpo d'occhio, casi studio con le schermate dei gestionali e un sistema visivo a blocchi che accompagna tutto il sito.", IMG.merkorn, false, "merkorn.com"],
                ["orsini", "Riccardo Orsini", "UI design · Sito di un fotografo", "Un'interfaccia editoriale in bianco e nero che lascia parlare le foto e porta ognuno al proprio servizio: matrimoni, moda, ritratti.", IMG.orsini, false, "orsiniphoto.it"]] },
   cons: { n: "3", label: "Consulenza UX", title: "Consulenza UX",
@@ -879,24 +901,39 @@ const NEEDS = [
 ];
 
 const WORKS = [
-  { name: "Olio Patrizia", kind: "Brand identity e vetrina di vendita", role: "concept, illustrazioni, packaging e vetrina", src: IMG.patrizia[0][0], url: "Olio Patrizia", span: 6, cs: "patrizia" },
+  { name: "Olio Patrizia", kind: "Brand identity e vetrina di vendita", role: "idea e progetto, dal marchio alla vetrina", src: IMG.patrizia[0][0], url: "oliopatrizia.it", span: 6, cs: "patrizia" },
   { name: "Bloop", kind: "App iOS · Scoperta eventi", role: "UX e UI design", app: true, src: IMG.bloop[0][0], span: 2, cs: "bloop" },
   { name: "Merkorn", kind: "Sito di una software house", role: "founder e designer", src: IMG.merkorn[0][0], url: "merkorn.com", span: 4, cs: "merkorn" }
 ];
 
 const CASES = {
-  patrizia: { name: "Olio Patrizia", kind: "Brand identity e vetrina di vendita", url: "Olio Patrizia", app: false, shots: "patrizia",
+  patrizia: { name: "Olio Patrizia", kind: "Brand identity e vetrina di vendita", url: "oliopatrizia.it", app: false, shots: "patrizia", live: "https://oliopatrizia.it",
     lead: "Il marchio e la vetrina online di un olio extravergine pugliese di produzione familiare, venduto in latte da 5 litri.",
-    facts: [["Stato", "Online"], ["Ruolo", "Concept, direzione artistica, sistema illustrativo, packaging e percorso di acquisto"], ["Deliverable", "Marchio, illustrazioni, latta da 5 litri, vetrina di vendita"]],
-    result: "Una vetrina con prezzi finiti, spedizione già inclusa e un ordine che parte da un solo messaggio WhatsApp, in tre passi. Le illustrazioni raccontano la famiglia dietro al prodotto.", next: "bloop" },
+    facts: [["Tipologia", "Cliente"], ["Stato", "Online su oliopatrizia.it"], ["Ruolo", "Idea e progetto: concept, direzione artistica, sistema illustrativo, packaging e percorso di acquisto"], ["Uso dell'AI", "Nella fase di produzione; idea e progetto sono miei"], ["Deliverable", "Marchio, illustrazioni, latta da 5 litri, vetrina di vendita"]],
+    chapters: [
+      ["Problema", "Validare la vendita all'estero", ["Il cliente voleva capire se il suo olio di famiglia poteva essere venduto non solo in Italia, ma anche all'estero, con un solo formato: la latta da 5 litri."]],
+      ["Sistema visivo", "Dare un volto a Patrizia", ["Il carattere tipografico è stato scelto perché richiama la consistenza dell'olio e la Puglia.", "Le illustrazioni danno un volto a Patrizia: la figura con le olive tra le mani diventa il centro del marchio, della latta e del sito."]]
+    ],
+    result: "Una vetrina con prezzi finiti per l'Italia e per l'Europa, spedizione già inclusa e un ordine che parte da un solo messaggio WhatsApp, in tre passi.", next: "bloop" },
   bloop: { name: "Bloop", kind: "App iOS · Scoperta eventi", url: "", app: true, shots: "bloop",
     lead: "Un'app per scoprire cosa succede intorno a te e decidere in pochi tocchi a quali eventi andare.",
-    facts: [["Ruolo", "UX e UI design"], ["Deliverable", "Flussi e interfaccia dell'app iOS"]],
-    result: "Tre ingressi, suggerimenti pronti e le informazioni decisive sempre in vista: data, distanza, prezzo e amici che partecipano.", next: "merkorn" },
+    facts: [["Tipologia", "Prodotto digitale"], ["Stato", "Interrotto prima del lancio"], ["Ruolo", "UX e UI design"], ["Ricerca", "15 interviste"], ["Deliverable", "Flussi, onboarding e interfaccia dell'app iOS"]],
+    chapters: [
+      ["Problema", "Persone ed eventi, insieme", ["Bloop doveva diventare un prodotto vero: un'app per scoprire gli eventi intorno a sé, costruita in collaborazione con gli organizzatori."]],
+      ["Ricerca", "15 interviste", ["Prima di progettare i flussi abbiamo fatto 15 interviste."]],
+      ["Decisioni UX", "Un onboarding che personalizza", ["L'onboarding raccoglie le informazioni sull'utente fin dal primo accesso, per offrire all'utente un servizio personalizzato fin da subito."]]
+    ],
+    result: "Tre ingressi, suggerimenti pronti e le informazioni decisive sempre in vista: data, distanza, prezzo e amici che partecipano.",
+    reflect: "Il progetto si è interrotto prima del lancio. Resta il lavoro di ricerca e di UX, raccontato così com'è, senza risultati che non sono stati misurati.", next: "merkorn" },
   merkorn: { name: "Merkorn", kind: "Sito di una software house", url: "merkorn.com", app: false, shots: "merkorn", live: "https://www.merkorn.com",
     lead: "Il sito di Merkorn, software house che sviluppa gestionali su misura e digitalizza i processi delle PMI.",
     facts: [["Tipologia", "Progetto interno"], ["Stato", "Online"], ["Ruolo", "Founder di Merkorn; come designer ho curato posizionamento, identità e progettazione del sito"], ["Deliverable", "Posizionamento, identità visiva, sito web"]],
-    result: "Una promessa chiara in apertura, quattro servizi riconoscibili a colpo d'occhio, casi studio con le schermate dei gestionali e un sistema visivo a blocchi che accompagna tutto il sito.", next: "patrizia" }
+    chapters: [
+      ["Problema", "Far capire chi è Merkorn", ["Il sito doveva incarnare l'identità dell'azienda: far capire subito di cosa si occupa Merkorn ed essere esplicativo."]],
+      ["Sistema visivo", "Blocchi come moduli", ["Il design richiama il logo e i moduli di un software su misura: blocchi che si possono aggiungere e spostare come si preferisce. Lo stesso linguaggio accompagna tutto il sito."]]
+    ],
+    stats: [["115", "visite"], ["8", "chiamate"], ["1", "modulo di contatto completato"]], statsNote: "Dati al 10 dicembre 2026, senza alcuna sponsorizzazione.",
+    result: "Una promessa chiara in apertura, quattro servizi riconoscibili a colpo d'occhio, casi studio con le schermate dei gestionali e un sistema visivo a blocchi.", next: "patrizia" }
 };
 
 const TYPES = ["UX design", "UI design", "Consulenza UX", "UX Audit Express", "Non lo so ancora"];
@@ -1094,8 +1131,10 @@ class Component extends DCLogic {
       isHome: page === "home",
       isCase: page.startsWith("case:"),
       cs: page.startsWith("case:") ? (() => { const id = page.slice(5), c = CASES[id], n = CASES[c.next];
-        return { ...c, facts: c.facts.map(([k, v]) => ({ k, v })), shots: IMG[c.shots].map(x => shot(c.app, x, c.name)), hasLive: !!c.live,
-          nextName: n.name, nextKind: n.kind, nextHref: PAGES["case:" + c.next].path, goNext: go("case:" + c.next) }; })() : { facts: [], shots: [] },
+        const chs = (c.chapters || []).map(([label, title, ps], i) => ({ n: String(i + 2).padStart(2, "0"), label, title, ps }));
+        return { ...c, facts: c.facts.map(([k, v]) => ({ k, v })), chapters: chs, resN: String(chs.length + 2).padStart(2, "0"), refN: String(chs.length + 3).padStart(2, "0"),
+          hasStats: !!c.stats, stats: (c.stats || []).map(([v, l]) => ({ v, l })), hasReflect: !!c.reflect, shots: IMG[c.shots].map(x => shot(c.app, x, c.name)), hasLive: !!c.live,
+          nextName: n.name, nextKind: n.kind, nextHref: PAGES["case:" + c.next].path, goNext: go("case:" + c.next) }; })() : { facts: [], shots: [], chapters: [], stats: [] },
       askAudit: () => { const t = { ...(this.state.types || {}) }; t[3] = true; this.setState({ types: t, menu: false }); },
       isChi: page === "chi", isPrivacy: page === "privacy", isCookie: page === "cookie",
       isLegal: page === "privacy" || page === "cookie", is404: page === "404",
