@@ -166,7 +166,7 @@ document.addEventListener("click", function (e) {
     .then(function () { btn.removeAttribute("aria-disabled"); btn.style.pointerEvents = ""; });
 });
 """
-SEND = SEND.replace("__FORM_KEY__", os.environ.get("WEB3FORMS_KEY", "__FORM_KEY__"))
+SEND = SEND.replace("__FORM_KEY__", os.environ.get("WEB3FORMS_KEY", "ce87c60d-c752-440b-8a4d-99b40ea4eb4b"))
 
 helmet_local = re.sub(r'<link rel="preconnect" href="https://fonts.googleapis.com">\s*', '', helmet)
 helmet_local = re.sub(r'<link href="https://fonts.googleapis.com/css2[^"]*" rel="stylesheet">', '<link rel="stylesheet" href="/fonts/fonts.css">', helmet_local).strip()

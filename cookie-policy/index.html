@@ -781,13 +781,13 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
           <p>Il titolare del trattamento è <b>Gianmarco Antonacci</b> (GA Studio). Per qualsiasi richiesta sui tuoi dati puoi scrivere a <a href="mailto:giamma.antonacci@gmail.com">giamma.antonacci@gmail.com</a>.</p>
           <h2 class="h" style="font-size: clamp(20px, 2vw, 24px); letter-spacing: -.02em">2. Quali dati tratto</h2>
           <p><b>Dati di navigazione.</b> Il servizio di hosting registra in modo automatico alcuni dati tecnici delle visite (indirizzo IP, tipo di browser, pagina richiesta, data e ora). Servono a far funzionare il sito e a proteggerlo da abusi; non li uso per profilarti.</p>
-          <p><b>Dati che ci invii tu.</b> Quando mi scrivi via email, mi chiami o usi il modulo di contatto, tratto i dati che scegli di condividere: nome, email, telefono, azienda e il contenuto del messaggio. Il modulo non salva nulla sul sito: prepara un'email nel tuo programma di posta, e la invii tu.</p>
+          <p><b>Dati che mi invii tu.</b> Quando mi scrivi via email, mi chiami o usi il modulo di contatto, tratto i dati che scegli di condividere: nome, email, telefono, azienda, link del prodotto, servizio di interesse e il contenuto del messaggio. Il modulo non salva nulla sul sito: i dati passano attraverso il servizio Web3Forms, che li inoltra alla mia casella email.</p>
           <h2 class="h" style="font-size: clamp(20px, 2vw, 24px); letter-spacing: -.02em">3. Perché li tratto e su quale base</h2>
           <p>Per rispondere alle tue richieste e preparare una proposta, su tua iniziativa (misure precontrattuali, art. 6.1.b GDPR). Per la sicurezza e il funzionamento del sito, per mio legittimo interesse (art. 6.1.f GDPR). Non invio newsletter e non vendo dati a nessuno.</p>
           <h2 class="h" style="font-size: clamp(20px, 2vw, 24px); letter-spacing: -.02em">4. Per quanto tempo</h2>
           <p>I messaggi li conservo per il tempo necessario a rispondere e, se nasce una collaborazione, per il tempo richiesto dagli obblighi di legge (per esempio fiscali). I dati di navigazione sono conservati dal servizio di hosting per il periodo previsto dalle sue policy.</p>
           <h2 class="h" style="font-size: clamp(20px, 2vw, 24px); letter-spacing: -.02em">5. A chi li affido</h2>
-          <p>I dati possono essere trattati da fornitori che mi aiutano a erogare il servizio, nominati responsabili del trattamento: <b>Vercel Inc.</b> (hosting del sito) e <b>Google</b> (servizio di posta elettronica). Alcuni di questi fornitori hanno sede negli Stati Uniti: il trasferimento avviene sulla base dell'EU-U.S. Data Privacy Framework o delle clausole contrattuali standard approvate dalla Commissione europea. I caratteri tipografici sono ospitati direttamente sul mio sito, senza richieste a server esterni.</p>
+          <p>I dati possono essere trattati da fornitori che mi aiutano a erogare il servizio, nominati responsabili del trattamento: <b>Vercel Inc.</b> (hosting del sito), <b>Web3Forms</b> (inoltro dei messaggi inviati con il modulo di contatto) e <b>Google</b> (servizio di posta elettronica). Alcuni di questi fornitori hanno sede fuori dall'Unione europea: il trasferimento avviene sulla base dell'EU-U.S. Data Privacy Framework, dove applicabile, o delle clausole contrattuali standard approvate dalla Commissione europea. I caratteri tipografici sono ospitati direttamente sul mio sito, senza richieste a server esterni.</p>
           <h2 class="h" style="font-size: clamp(20px, 2vw, 24px); letter-spacing: -.02em">6. I tuoi diritti</h2>
           <p>Puoi chiedere in qualsiasi momento di accedere ai tuoi dati, correggerli, cancellarli, limitarne il trattamento, opporti o riceverli in un formato portabile (artt. 15–22 GDPR), scrivendo all'indirizzo qui sopra. Se ritieni che il trattamento non sia corretto, puoi presentare reclamo al <a href="https://www.garanteprivacy.it" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
           <h2 class="h" style="font-size: clamp(20px, 2vw, 24px); letter-spacing: -.02em">7. Cookie</h2>
@@ -1459,7 +1459,7 @@ class Component extends DCLogic {
 
 dcMount(Component);
 
-var FORM_KEY = "__FORM_KEY__";
+var FORM_KEY = "ce87c60d-c752-440b-8a4d-99b40ea4eb4b";
 document.addEventListener("click", function (e) {
   var btn = e.target.closest && e.target.closest("#send");
   if (!btn) return;
