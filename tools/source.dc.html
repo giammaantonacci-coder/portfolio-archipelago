@@ -203,6 +203,10 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
 .fld{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--mute)}
 .fld input,.fld textarea{font:inherit;font-size:15px;font-weight:400;color:var(--ink);padding:12px 14px;border-radius:12px;border:0;background:#fff;box-shadow:0 0 0 1px var(--line)}
 .fld input:focus,.fld textarea:focus{outline:none;box-shadow:0 0 0 1.5px #111}
+.fld input:disabled{background:#f4f4f4;color:var(--mute);box-shadow:0 0 0 1px var(--line)}
+.noprod{display:flex;align-items:center;gap:10px;align-self:flex-end;margin-top:-8px;min-height:32px;font-size:13px;color:var(--ink);cursor:pointer}
+.noprod input{width:18px;height:18px;margin:0;accent-color:#111;cursor:pointer}
+@media (max-width:700px){.noprod{align-self:flex-start}}
 
 /* service pages */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -830,6 +834,7 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
               <label class="fld">Email<input type="email" name="email" autocomplete="email" required></label>
             </div>
             <div class="two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><label class="fld">Azienda o progetto<input type="text" name="azienda" autocomplete="organization" required></label><label class="fld">Link del prodotto<input type="text" name="url" inputmode="url" autocomplete="url" placeholder="www.esempio.it" pattern="\S+\.\S+" required></label></div>
+            <label class="noprod"><input type="checkbox" name="noprod"> Non ho ancora un prodotto</label>
             <label class="fld">Obiettivo principale, in due righe<textarea name="messaggio" rows="4"></textarea></label>
             <a class="btn" href="mailto:giamma.antonacci@gmail.com?subject=Nuovo%20progetto" style="min-height: 50px">Invia la richiesta</a>
             <p class="fstat" role="status" aria-live="polite"></p>

@@ -144,23 +144,23 @@ document.addEventListener("click", function (e) {
   if (v("nome")) lines.push("Nome: " + v("nome"));
   if (v("email")) lines.push("Email: " + v("email"));
   if (v("azienda")) lines.push("Azienda o progetto: " + v("azienda"));
-  if (v("url")) lines.push("Link del prodotto: " + v("url"));
+  if (v("url")) lines.push("Link del prodotto: " + v("url")); else if (noProd(f)) lines.push("Link del prodotto: non ho ancora un prodotto");
   if (v("messaggio")) lines.push("", v("messaggio"));
   if (!FORM_KEY || FORM_KEY.indexOf("__") === 0) {
   location.href = "mailto:giamma.antonacci@gmail.com?subject=" + encodeURIComponent("Nuovo progetto" + (v("nome") ? " — " + v("nome") : "")) + "&body=" + encodeURIComponent(lines.join("\n"));
     return;
   }
-  if (!f.checkValidity()) { say("Compila nome, email, azienda e link del prodotto."); return; }
+  if (!f.checkValidity()) { say("Compila nome, email e azienda, poi aggiungi il link del prodotto o spunta \u201cNon ho ancora un prodotto\u201d."); return; }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))) { say("Inserisci un'email valida, così posso risponderti."); var em = f.querySelector("[name=email]"); if (em) em.focus(); return; }
   if (!v("messaggio") && !types.length) { say("Scrivi in due righe di cosa hai bisogno, oppure scegli un servizio."); return; }
   btn.setAttribute("aria-disabled", "true"); btn.style.pointerEvents = "none"; say("Invio in corso…");
   fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
     body: JSON.stringify({ access_key: FORM_KEY, subject: "Nuova richiesta dal sito" + (v("nome") ? " — " + v("nome") : ""), from_name: "gianmarcoantonaccidesigner.it",
-      name: v("nome"), email: v("email"), replyto: v("email"), servizio: types.join(", "), azienda: v("azienda"), link: v("url"), messaggio: v("messaggio") }) })
+      name: v("nome"), email: v("email"), replyto: v("email"), servizio: types.join(", "), azienda: v("azienda"), link: noProd(f) ? "Non ho ancora un prodotto" : v("url"), messaggio: v("messaggio") }) })
     .then(function (r) { return r.json(); })
     .then(function (d) {
       if (!d || !d.success) throw new Error("ko");
-      Array.prototype.forEach.call(f.querySelectorAll("input, textarea"), function (el) { el.value = ""; });
+      Array.prototype.forEach.call(f.querySelectorAll("input, textarea"), function (el) { if (el.type === "checkbox") el.checked = false; else el.value = ""; });
       say("Richiesta inviata. Ti rispondo entro un giorno lavorativo.", true);
     })
     .catch(function () { say("Non sono riuscito a inviare la richiesta. Riprova tra poco oppure scrivimi via email."); })
@@ -168,13 +168,17 @@ document.addEventListener("click", function (e) {
 });
 """
 SEND += r"""
+function noProd(f) { var c = f.querySelector("[name=noprod]"); return !!(c && c.checked); }
 function gaSync() {
   Array.prototype.forEach.call(document.querySelectorAll("#send"), function (b) {
     var f = b.closest("form"); if (!f) return;
+    var u = f.querySelector("[name=url]");
+    if (u) { var off = noProd(f); if (u.disabled !== off) { u.disabled = off; if (off) u.value = ""; } }
     if (f.checkValidity()) b.removeAttribute("aria-disabled"); else b.setAttribute("aria-disabled", "true");
   });
 }
 document.addEventListener("input", gaSync);
+document.addEventListener("change", gaSync);
 document.addEventListener("click", function () { setTimeout(gaSync, 0); });
 setTimeout(gaSync, 0);
 """
