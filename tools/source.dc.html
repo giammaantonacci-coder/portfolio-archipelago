@@ -20,6 +20,7 @@ a{color:#111;text-decoration:none}a:hover{color:#0a7a36}
 .lbl{margin:0;font-size:12px;font-weight:600;color:#0a7a36}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:#111;color:#fff;font:600 14px 'Inter Tight',sans-serif;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.18)}
 .btn:hover{color:var(--g)}
+form:invalid #send,form:invalid .btn[href^="mailto:"]{opacity:.35;pointer-events:none;box-shadow:none;cursor:not-allowed}
 .btn-l{background:#fff;color:#111;box-shadow:0 0 0 1px var(--line),0 4px 10px rgba(0,0,0,.05)}.btn-l:hover{color:#0a7a36}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line),0 2px 6px rgba(0,0,0,.05);font-size:12px;font-weight:600}
 .pill.dk{background:#111;color:#fff;box-shadow:none}
@@ -825,10 +826,10 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
               <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{types}}" as="t" hint-placeholder-count="4"><button type="button" class="{{t.cls}}" aria-pressed="{{t.pressed}}" onClick="{{t.toggle}}">{{t.label}}</button></sc-for></div>
             </fieldset>
             <div class="two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
-              <label class="fld">Nome<input type="text" name="nome" autocomplete="name"></label>
-              <label class="fld">Email<input type="email" name="email" autocomplete="email"></label>
+              <label class="fld">Nome<input type="text" name="nome" autocomplete="name" required></label>
+              <label class="fld">Email<input type="email" name="email" autocomplete="email" required></label>
             </div>
-            <div class="two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><label class="fld">Azienda o progetto<input type="text" name="azienda" autocomplete="organization"></label><label class="fld">Link del prodotto, se c'è<input type="url" name="url" inputmode="url" placeholder="https://"></label></div>
+            <div class="two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><label class="fld">Azienda o progetto<input type="text" name="azienda" autocomplete="organization" required></label><label class="fld">Link del prodotto<input type="text" name="url" inputmode="url" autocomplete="url" placeholder="www.esempio.it" pattern="\S+\.\S+" required></label></div>
             <label class="fld">Obiettivo principale, in due righe<textarea name="messaggio" rows="4"></textarea></label>
             <a class="btn" href="mailto:giamma.antonacci@gmail.com?subject=Nuovo%20progetto" style="min-height: 50px">Invia la richiesta</a>
             <p class="fstat" role="status" aria-live="polite"></p>

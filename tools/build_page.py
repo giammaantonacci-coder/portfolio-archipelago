@@ -150,6 +150,7 @@ document.addEventListener("click", function (e) {
   location.href = "mailto:giamma.antonacci@gmail.com?subject=" + encodeURIComponent("Nuovo progetto" + (v("nome") ? " — " + v("nome") : "")) + "&body=" + encodeURIComponent(lines.join("\n"));
     return;
   }
+  if (!f.checkValidity()) { say("Compila nome, email, azienda e link del prodotto."); return; }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))) { say("Inserisci un'email valida, così posso risponderti."); var em = f.querySelector("[name=email]"); if (em) em.focus(); return; }
   if (!v("messaggio") && !types.length) { say("Scrivi in due righe di cosa hai bisogno, oppure scegli un servizio."); return; }
   btn.setAttribute("aria-disabled", "true"); btn.style.pointerEvents = "none"; say("Invio in corso…");
@@ -163,8 +164,19 @@ document.addEventListener("click", function (e) {
       say("Richiesta inviata. Ti rispondo entro un giorno lavorativo.", true);
     })
     .catch(function () { say("Non sono riuscito a inviare la richiesta. Riprova tra poco oppure scrivimi via email."); })
-    .then(function () { btn.removeAttribute("aria-disabled"); btn.style.pointerEvents = ""; });
+    .then(function () { btn.removeAttribute("aria-disabled"); btn.style.pointerEvents = ""; gaSync(); });
 });
+"""
+SEND += r"""
+function gaSync() {
+  Array.prototype.forEach.call(document.querySelectorAll("#send"), function (b) {
+    var f = b.closest("form"); if (!f) return;
+    if (f.checkValidity()) b.removeAttribute("aria-disabled"); else b.setAttribute("aria-disabled", "true");
+  });
+}
+document.addEventListener("input", gaSync);
+document.addEventListener("click", function () { setTimeout(gaSync, 0); });
+setTimeout(gaSync, 0);
 """
 SEND = SEND.replace("__FORM_KEY__", os.environ.get("WEB3FORMS_KEY", "ce87c60d-c752-440b-8a4d-99b40ea4eb4b"))
 
