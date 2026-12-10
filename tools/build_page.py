@@ -150,9 +150,9 @@ document.addEventListener("click", function (e) {
   location.href = "mailto:giamma.antonacci@gmail.com?subject=" + encodeURIComponent("Nuovo progetto" + (v("nome") ? " — " + v("nome") : "")) + "&body=" + encodeURIComponent(lines.join("\n"));
     return;
   }
-  if (!f.checkValidity()) { say("Compila nome, email e azienda, poi aggiungi il link del prodotto o spunta \u201cNon ho ancora un prodotto\u201d."); return; }
+  if (!f.checkValidity()) { say("Compila nome, email, azienda e obiettivo, poi aggiungi il link del prodotto o spunta \u201cNon ho ancora un prodotto\u201d."); return; }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))) { say("Inserisci un'email valida, così posso risponderti."); var em = f.querySelector("[name=email]"); if (em) em.focus(); return; }
-  if (!v("messaggio") && !types.length) { say("Scrivi in due righe di cosa hai bisogno, oppure scegli un servizio."); return; }
+  if (!v("messaggio")) { say("Scrivi in due righe qual è l'obiettivo principale."); var ms = f.querySelector("[name=messaggio]"); if (ms) ms.focus(); return; }
   btn.setAttribute("aria-disabled", "true"); btn.style.pointerEvents = "none"; say("Invio in corso…");
   fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
     body: JSON.stringify({ access_key: FORM_KEY, subject: "Nuova richiesta dal sito" + (v("nome") ? " — " + v("nome") : ""), from_name: "gianmarcoantonaccidesigner.it",
