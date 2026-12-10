@@ -1,5 +1,5 @@
 """Turn the canvas page Soft.dc.html into a standalone index.html for the repo."""
-import re, sys
+import re, sys, os
 
 src, dst = sys.argv[1], sys.argv[2]
 s = open(src, encoding="utf-8").read()
@@ -128,6 +128,7 @@ RUNTIME = r"""
 """
 
 SEND = r"""
+var FORM_KEY = "__FORM_KEY__";
 document.addEventListener("click", function (e) {
   var btn = e.target.closest && e.target.closest("#send");
   if (!btn) return;
@@ -135,6 +136,8 @@ document.addEventListener("click", function (e) {
   if (!f) return;
   e.preventDefault();
   var v = function (n) { var el = f.querySelector("[name=" + n + "]"); return el ? el.value.trim() : ""; };
+  var st = f.querySelector(".fstat");
+  var say = function (t, ok) { if (st) { st.textContent = t; st.className = "fstat" + (ok ? " ok" : t ? " err" : ""); } };
   var types = Array.prototype.map.call(f.querySelectorAll('button[aria-pressed="true"]'), function (b) { return b.textContent.trim(); });
   var lines = [];
   if (types.length) lines.push("Mi serve: " + types.join(", "));
@@ -143,9 +146,27 @@ document.addEventListener("click", function (e) {
   if (v("azienda")) lines.push("Azienda o progetto: " + v("azienda"));
   if (v("url")) lines.push("Link del prodotto: " + v("url"));
   if (v("messaggio")) lines.push("", v("messaggio"));
+  if (!FORM_KEY || FORM_KEY.indexOf("__") === 0) {
   location.href = "mailto:giamma.antonacci@gmail.com?subject=" + encodeURIComponent("Nuovo progetto" + (v("nome") ? " — " + v("nome") : "")) + "&body=" + encodeURIComponent(lines.join("\n"));
+    return;
+  }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))) { say("Inserisci un'email valida, così posso risponderti."); var em = f.querySelector("[name=email]"); if (em) em.focus(); return; }
+  if (!v("messaggio") && !types.length) { say("Scrivi in due righe di cosa hai bisogno, oppure scegli un servizio."); return; }
+  btn.setAttribute("aria-disabled", "true"); btn.style.pointerEvents = "none"; say("Invio in corso…");
+  fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({ access_key: FORM_KEY, subject: "Nuova richiesta dal sito" + (v("nome") ? " — " + v("nome") : ""), from_name: "gianmarcoantonaccidesigner.it",
+      name: v("nome"), email: v("email"), replyto: v("email"), servizio: types.join(", "), azienda: v("azienda"), link: v("url"), messaggio: v("messaggio") }) })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (!d || !d.success) throw new Error("ko");
+      Array.prototype.forEach.call(f.querySelectorAll("input, textarea"), function (el) { el.value = ""; });
+      say("Richiesta inviata. Ti rispondo entro un giorno lavorativo.", true);
+    })
+    .catch(function () { say("Non sono riuscito a inviare la richiesta. Riprova tra poco oppure scrivimi via email."); })
+    .then(function () { btn.removeAttribute("aria-disabled"); btn.style.pointerEvents = ""; });
 });
 """
+SEND = SEND.replace("__FORM_KEY__", os.environ.get("WEB3FORMS_KEY", "__FORM_KEY__"))
 
 helmet_local = re.sub(r'<link rel="preconnect" href="https://fonts.googleapis.com">\s*', '', helmet)
 helmet_local = re.sub(r'<link href="https://fonts.googleapis.com/css2[^"]*" rel="stylesheet">', '<link rel="stylesheet" href="/fonts/fonts.css">', helmet_local).strip()
