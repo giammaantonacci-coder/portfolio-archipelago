@@ -141,6 +141,7 @@ document.addEventListener("click", function (e) {
   if (v("nome")) lines.push("Nome: " + v("nome"));
   if (v("email")) lines.push("Email: " + v("email"));
   if (v("azienda")) lines.push("Azienda o progetto: " + v("azienda"));
+  if (v("url")) lines.push("Link del prodotto: " + v("url"));
   if (v("messaggio")) lines.push("", v("messaggio"));
   location.href = "mailto:giamma.antonacci@gmail.com?subject=" + encodeURIComponent("Nuovo progetto" + (v("nome") ? " — " + v("nome") : "")) + "&body=" + encodeURIComponent(lines.join("\n"));
 });

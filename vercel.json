@@ -3,6 +3,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/chi-siamo",
+      "destination": "/chi-sono",
+      "permanent": true
+    },
+    {
       "source": "/servizi/app",
       "destination": "/servizi/ux-design",
       "permanent": true

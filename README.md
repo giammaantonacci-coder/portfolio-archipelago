@@ -9,7 +9,8 @@ Portfolio of GA Studio (UX design, UI design and UX consulting) in Italian, plai
 | `/` | Home: method, services, projects, AI |
 | `/servizi` | All services |
 | `/servizi/ux-design`, `/servizi/ui-design`, `/servizi/consulenza-ux` | One page per service (old service addresses redirect in `vercel.json`) |
-| `/chi-siamo` | About the studio |
+| `/chi-sono` | About Gianmarco Antonacci (old `/chi-siamo` redirects) |
+| `/progetti/olio-patrizia`, `/progetti/bloop`, `/progetti/merkorn` | Case studies |
 | `/privacy-policy`, `/cookie-policy` | Legal pages |
 | `404.html` | Page not found |
 

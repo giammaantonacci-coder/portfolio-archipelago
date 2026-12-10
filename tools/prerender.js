@@ -47,7 +47,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replac
     name: 'GA Studio', url: ORIGIN + '/', image: ORIGIN + '/img/og.jpg',
     description: PAGES.home.desc, telephone: '+39 352 029 5120',
     areaServed: 'IT', address: { '@type': 'PostalAddress', addressRegion: 'Puglia', addressCountry: 'IT' },
-    founder: { '@type': 'Person', name: 'Gianmarco Antonacci', jobTitle: 'UX/UI designer', url: ORIGIN + '/chi-siamo' },
+    founder: { '@type': 'Person', name: 'Gianmarco Antonacci', jobTitle: 'Founder & UX/UI Designer', url: ORIGIN + '/chi-sono' },
     knowsAbout: ['UX design', 'UI design', 'User research', 'Usability testing', 'Design system', 'UX audit', 'Consulenza UX'],
     makesOffer: ['svc:ux', 'svc:ui', 'svc:cons'].map(k => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: PAGES[k].title.split(' | ')[0], url: ORIGIN + PAGES[k].path } }))
   };
@@ -64,6 +64,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replac
     if (meta.path !== '/' && !is404) {
       const crumbs = [{ name: 'Home', item: ORIGIN + '/' }];
       if (key.startsWith('svc:')) crumbs.push({ name: 'Servizi', item: ORIGIN + '/servizi' });
+      if (key.startsWith('case:')) crumbs.push({ name: 'Progetti', item: ORIGIN + '/#lavori' });
       crumbs.push({ name: meta.title.split(' — ')[0].split(' | ')[0], item: url });
       ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.item })) });
     }
