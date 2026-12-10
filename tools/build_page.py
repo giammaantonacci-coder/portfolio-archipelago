@@ -139,7 +139,9 @@ document.addEventListener("click", function (e) {
   var st = f.querySelector(".fstat");
   var say = function (t, ok) { if (st) { st.textContent = t; st.className = "fstat" + (ok ? " ok" : t ? " err" : ""); } };
   var types = Array.prototype.map.call(f.querySelectorAll('button[aria-pressed="true"]'), function (b) { return b.textContent.trim(); });
+  var pk = f.querySelector("[data-pkg]"); var pkg = pk ? pk.getAttribute("data-pkg") : "";
   var lines = [];
+  if (pkg) lines.push("Pacchetto: " + pkg);
   if (types.length) lines.push("Mi serve: " + types.join(", "));
   if (v("nome")) lines.push("Nome: " + v("nome"));
   if (v("email")) lines.push("Email: " + v("email"));
@@ -156,11 +158,12 @@ document.addEventListener("click", function (e) {
   btn.setAttribute("aria-disabled", "true"); btn.style.pointerEvents = "none"; say("Invio in corso…");
   fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
     body: JSON.stringify({ access_key: FORM_KEY, subject: "Nuova richiesta dal sito" + (v("nome") ? " — " + v("nome") : ""), from_name: "gianmarcoantonaccidesigner.it",
-      name: v("nome"), email: v("email"), replyto: v("email"), servizio: types.join(", "), azienda: v("azienda"), link: noProd(f) ? "Non ho ancora un prodotto" : v("url"), messaggio: v("messaggio") }) })
+      name: v("nome"), email: v("email"), replyto: v("email"), pacchetto: pkg, servizio: types.join(", "), azienda: v("azienda"), link: noProd(f) ? "Non ho ancora un prodotto" : v("url"), messaggio: v("messaggio") }) })
     .then(function (r) { return r.json(); })
     .then(function (d) {
       if (!d || !d.success) throw new Error("ko");
       Array.prototype.forEach.call(f.querySelectorAll("input, textarea"), function (el) { if (el.type === "checkbox") el.checked = false; else el.value = ""; });
+      var rm = f.querySelector(".pkg-x"); if (rm) rm.click();
       say("Richiesta inviata. Ti rispondo entro un giorno lavorativo.", true);
     })
     .catch(function () { say("Non sono riuscito a inviare la richiesta. Riprova tra poco oppure scrivimi via email."); })

@@ -215,6 +215,9 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
 .fld input,.fld textarea{font:inherit;font-size:15px;font-weight:400;color:var(--ink);padding:12px 14px;border-radius:12px;border:0;background:#fff;box-shadow:0 0 0 1px var(--line)}
 .fld input:focus,.fld textarea:focus{outline:none;box-shadow:0 0 0 1.5px #111}
 .fld input:disabled{background:#f4f4f4;color:var(--mute);box-shadow:0 0 0 1px var(--line)}
+.pkg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 12px 16px;border-radius:14px;background:#111;color:#fff;font-size:14px}
+.pkg span{display:flex;flex-direction:column;gap:2px}.pkg em{font-style:normal;font-size:13px;color:#cfcfcf}.pkg small{font-size:11px;font-weight:600;color:var(--g);letter-spacing:.02em}
+.pkg-x{min-height:36px;padding:0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.12);color:#fff;font:600 12px 'Inter Tight',sans-serif;cursor:pointer}.pkg-x:hover{background:rgba(255,255,255,.22)}
 .noprod{display:flex;align-items:center;gap:10px;align-self:flex-end;margin-top:-8px;min-height:32px;font-size:13px;color:var(--ink);cursor:pointer}
 .noprod input{width:18px;height:18px;margin:0;accent-color:#111;cursor:pointer}
 @media (max-width:700px){.noprod{align-self:flex-start}}
@@ -649,9 +652,9 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
             <div class="card" style="padding: 22px; cursor: default"><p class="lbl">Affiancamento</p><h3 class="h" style="margin-top: 8px; font-size: 22px">Designer nel tuo team</h3><p class="sub" style="margin-top: 8px; font-size: 14px">Supporto continuativo a prodotto e sviluppo: revisioni, nuove schermate e scelte di UX quando servono.</p></div>
           </div>
           <div class="tiers">
-            <div class="card tier dk"><p class="lbl">UX Audit Express</p><p class="tp">540 €</p><ul><li>1 percorso prioritario</li><li>Fino a 6 schermate, desktop e mobile</li><li>Report con criticità ordinate per gravità</li><li>Call di restituzione</li></ul><p class="td">Consegna in 5 giorni lavorativi</p><a class="btn" href="#contatti" onClick="{{askAudit}}">Richiedi il tuo UX Audit</a></div>
-            <div class="card tier"><p class="lbl">UX Audit Standard</p><p class="tp">945 €</p><ul><li>Fino a 2 percorsi</li><li>Fino a 12 schermate, desktop e mobile</li><li>Report con criticità ordinate per gravità</li><li>Call di restituzione</li></ul><p class="td">Consegna in 8 giorni lavorativi</p><a class="btn btn-l" href="#contatti" onClick="{{askAudit}}">Richiedi un preventivo</a></div>
-            <div class="card tier"><p class="lbl">Su misura</p><p class="tp">Preventivo</p><ul><li>Più di 2 percorsi o 12 schermate</li><li>Test con utenti, analisi dei dati</li><li>Workshop e affiancamento</li></ul><p class="td">Tempi e prezzo decisi insieme</p><a class="btn btn-l" href="#contatti">Parliamone</a></div>
+            <div class="card tier dk"><p class="lbl">UX Audit Express</p><p class="tp">540 €</p><ul><li>1 percorso prioritario</li><li>Fino a 6 schermate, desktop e mobile</li><li>Report con criticità ordinate per gravità</li><li>Call di restituzione</li></ul><p class="td">Consegna in 5 giorni lavorativi</p><a class="btn" href="#contatti" onClick="{{pickExpress}}">Richiedi il tuo UX Audit</a></div>
+            <div class="card tier"><p class="lbl">UX Audit Standard</p><p class="tp">945 €</p><ul><li>Fino a 2 percorsi</li><li>Fino a 12 schermate, desktop e mobile</li><li>Report con criticità ordinate per gravità</li><li>Call di restituzione</li></ul><p class="td">Consegna in 8 giorni lavorativi</p><a class="btn btn-l" href="#contatti" onClick="{{pickStandard}}">Richiedi un preventivo</a></div>
+            <div class="card tier"><p class="lbl">Su misura</p><p class="tp">Preventivo</p><ul><li>Più di 2 percorsi o 12 schermate</li><li>Test con utenti, analisi dei dati</li><li>Workshop e affiancamento</li></ul><p class="td">Tempi e prezzo decisi insieme</p><a class="btn btn-l" href="#contatti" onClick="{{pickCustom}}">Parliamone</a></div>
           </div>
           <div class="panel" style="margin-top: 22px; padding: clamp(20px, 3vw, 32px)">
             <div class="card rep" style="max-width: 760px; margin: 0 auto">
@@ -839,6 +842,9 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
             </div>
           </div>
           <form class="card" aria-label="Modulo di contatto" style="padding: clamp(20px, 3vw, 30px); display: flex; flex-direction: column; gap: 18px; background: #fff">
+            <sc-if value="{{hasPkg}}" hint-placeholder-val="{{ false }}">
+              <div class="pkg" data-pkg="{{pkgFull}}"><span><small>Pacchetto scelto</small><b>{{pkgName}}</b><em>{{pkgPrice}}</em></span><button type="button" class="pkg-x" aria-label="Rimuovi il pacchetto scelto" onClick="{{clearPkg}}">Rimuovi</button></div>
+            </sc-if>
             <fieldset style="border: 0; margin: 0; padding: 0">
               <legend style="font-size: 12px; font-weight: 600; color: #6b6b6b; margin-bottom: 10px">Di cosa hai bisogno?</legend>
               <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{types}}" as="t" hint-placeholder-count="4"><button type="button" class="{{t.cls}}" aria-pressed="{{t.pressed}}" onClick="{{t.toggle}}">{{t.label}}</button></sc-for></div>
@@ -1035,6 +1041,7 @@ html.scrolled .hdr .hbg{opacity:1;transform:none}
             </div>
           </div>
           <form class="card" aria-label="Modulo di contatto" style="padding: clamp(20px, 3vw, 30px); display: flex; flex-direction: column; gap: 18px; background: #fff">
+            
             <fieldset style="border: 0; margin: 0; padding: 0">
               <legend style="font-size: 12px; font-weight: 600; color: #6b6b6b; margin-bottom: 10px">Di cosa hai bisogno?</legend>
               <div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" class="chipb" aria-pressed="false">UX design</button><button type="button" class="chipb" aria-pressed="false">UI design</button><button type="button" class="chipb" aria-pressed="false">Consulenza UX</button><button type="button" class="chipb" aria-pressed="false">UX Audit Express</button><button type="button" class="chipb" aria-pressed="false">Non lo so ancora</button></div>
@@ -1250,6 +1257,7 @@ const CASES = {
 };
 
 const TYPES = ["UX design", "UI design", "Consulenza UX", "UX Audit Express", "Non lo so ancora"];
+const PKGS = [["UX Audit Express", "540 €"], ["UX Audit Standard", "945 €"], ["Su misura", "Preventivo"]];
 
 // Pages and their addresses (used for links, the browser address bar and search engines)
 const PAGES = {
@@ -1448,7 +1456,15 @@ class Component extends DCLogic {
         return { ...c, facts: c.facts.map(([k, v]) => ({ k, v })), chapters: chs, resN: String(chs.length + 2).padStart(2, "0"), refN: String(chs.length + 3).padStart(2, "0"),
           hasStats: !!c.stats, stats: (c.stats || []).map(([v, l]) => ({ v, l })), hasReflect: !!c.reflect, shots: IMG[c.shots].map(x => shot(c.app, x, c.name)), hasLive: !!c.live,
           nextName: n.name, nextKind: n.kind, nextHref: PAGES["case:" + c.next].path, goNext: go("case:" + c.next) }; })() : { facts: [], shots: [], chapters: [], stats: [] },
-      askAudit: () => { const t = { ...(this.state.types || {}) }; t[3] = true; this.setState({ types: t, menu: false }); },
+      askAudit: () => this.setState({ pkg: 0, menu: false }),
+      pickExpress: () => this.setState({ pkg: 0, menu: false }),
+      pickStandard: () => this.setState({ pkg: 1, menu: false }),
+      pickCustom: () => this.setState({ pkg: 2, menu: false }),
+      clearPkg: () => this.setState({ pkg: null }),
+      hasPkg: PKGS[this.state.pkg] != null,
+      pkgName: PKGS[this.state.pkg] ? PKGS[this.state.pkg][0] : "",
+      pkgPrice: PKGS[this.state.pkg] ? PKGS[this.state.pkg][1] : "",
+      pkgFull: PKGS[this.state.pkg] ? PKGS[this.state.pkg][0] + " (" + PKGS[this.state.pkg][1] + ")" : "",
       isChi: page === "chi", isPrivacy: page === "privacy", isCookie: page === "cookie",
       isLegal: page === "privacy" || page === "cookie", is404: page === "404",
       legalTitle: page === "privacy" ? "Privacy policy" : "Cookie policy",
@@ -1519,7 +1535,9 @@ document.addEventListener("click", function (e) {
   var st = f.querySelector(".fstat");
   var say = function (t, ok) { if (st) { st.textContent = t; st.className = "fstat" + (ok ? " ok" : t ? " err" : ""); } };
   var types = Array.prototype.map.call(f.querySelectorAll('button[aria-pressed="true"]'), function (b) { return b.textContent.trim(); });
+  var pk = f.querySelector("[data-pkg]"); var pkg = pk ? pk.getAttribute("data-pkg") : "";
   var lines = [];
+  if (pkg) lines.push("Pacchetto: " + pkg);
   if (types.length) lines.push("Mi serve: " + types.join(", "));
   if (v("nome")) lines.push("Nome: " + v("nome"));
   if (v("email")) lines.push("Email: " + v("email"));
@@ -1536,11 +1554,12 @@ document.addEventListener("click", function (e) {
   btn.setAttribute("aria-disabled", "true"); btn.style.pointerEvents = "none"; say("Invio in corso…");
   fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
     body: JSON.stringify({ access_key: FORM_KEY, subject: "Nuova richiesta dal sito" + (v("nome") ? " — " + v("nome") : ""), from_name: "gianmarcoantonaccidesigner.it",
-      name: v("nome"), email: v("email"), replyto: v("email"), servizio: types.join(", "), azienda: v("azienda"), link: noProd(f) ? "Non ho ancora un prodotto" : v("url"), messaggio: v("messaggio") }) })
+      name: v("nome"), email: v("email"), replyto: v("email"), pacchetto: pkg, servizio: types.join(", "), azienda: v("azienda"), link: noProd(f) ? "Non ho ancora un prodotto" : v("url"), messaggio: v("messaggio") }) })
     .then(function (r) { return r.json(); })
     .then(function (d) {
       if (!d || !d.success) throw new Error("ko");
       Array.prototype.forEach.call(f.querySelectorAll("input, textarea"), function (el) { if (el.type === "checkbox") el.checked = false; else el.value = ""; });
+      var rm = f.querySelector(".pkg-x"); if (rm) rm.click();
       say("Richiesta inviata. Ti rispondo entro un giorno lavorativo.", true);
     })
     .catch(function () { say("Non sono riuscito a inviare la richiesta. Riprova tra poco oppure scrivimi via email."); })
